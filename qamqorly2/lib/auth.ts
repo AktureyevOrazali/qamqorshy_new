@@ -2,9 +2,7 @@
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { getBackendUrl } from '@/lib/api'
-
-const SESSION_COOKIE = 'qamqorshy_session'
-const AUTH_REQUEST_TIMEOUT_MS = 4000
+import { AUTH_REQUEST_TIMEOUT_MS, SESSION_COOKIE } from '@/lib/server/cookie-config'
 
 export async function getCurrentUser(): Promise<any | null> {
   const store = await cookies()

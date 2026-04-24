@@ -4,6 +4,7 @@ import { getDictionary, getLangFromCookies } from '@/lib/i18n'
 import BookingList from '@/components/dashboard/booking-list'
 import { getBackendUrl } from '@/lib/api'
 import { cookies } from 'next/headers'
+import { AUTH_REQUEST_TIMEOUT_MS } from '@/lib/server/cookie-config'
 
 export default async function DashboardPage() {
   const user = await requireUser()
@@ -16,6 +17,7 @@ export default async function DashboardPage() {
   const res = await fetch(getBackendUrl('/api/users/me/dashboard'), {
     headers: { Authorization: `Bearer ${token}` },
     cache: 'no-store',
+    signal: AbortSignal.timeout(AUTH_REQUEST_TIMEOUT_MS),
   })
 
   if (!res.ok) {
