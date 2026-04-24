@@ -1,0 +1,609 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[left=30mm, right=15mm, top=20mm, bottom=20mm]{geometry}
+\usepackage{iftex}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\ifPDFTeX
+    \usepackage{newtxtext}
+    \usepackage{newtxmath}
+\else
+    \usepackage{fontspec}
+    \setmainfont{Times New Roman}
+\fi
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{hyperref}
+\usepackage{cite}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, calc}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black,
+}
+
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0.4em}
+\renewcommand{\baselinestretch}{1.5}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+\begin{document}
+
+\section*{Chapter 3}
+\addcontentsline{toc}{section}{Chapter 3: Design and Methodology}
+
+\begin{center}
+    {\Large \textbf{Design and Methodology}}
+\end{center}
+
+\subsection{Development Process}
+
+The development of the Qamqorshy platform was implemented using the Agile methodology, where iterations were relatively short and effective. This decision was well-suited for the student
+team since it allowed to retain flexibility and adjust to changing requirements, emerging technical problems, and adjustments to user interfaces. Besides, Agile emphasizes frequent deliveries of software and its continuous improvement in case of necessary changes \cite{agilemanifesto}. Thus, the team did not attempt to design the whole system in one try; instead, it built the platform gradually, tested the output after each iteration, and improved the following version according to the feedback. This strategy gave the impression of control over the situation. Moreover, it ensured that the final product would align with the initial concept and not stray from the path by adding unneeded features.
+
+The project was developed by \textbf{GitHappens Team}. Responsibilities were assigned to different
+members of the team depending on their role, but the development process remained collaborative at all stages of the project. Tasks related to the frontend, backend, design, and testing were
+developed simultaneously, and discussions about potential blockers were conducted regularly.
+Thus, in practice, it was possible to implement the evolution of user interfaces while adjusting
+API endpoints and expand the database without redrawing the entire schema due to the need for a new field.
+
+\subsubsection{Problem Statement and Initial Research}
+
+It was Qamqorshy's core idea that the problem with caregiving services was quite specific
+for Kazakhstan and needed solving by a special platform. As there are several popular marketplaces
+where users can find any number of various services \cite{naimi,olx} like naimi.kz and olx.kz, there is no
+one-place for people to look specifically for their caregivers. The first research stage involved
+analysing how easy it would be to find pet sitters, children caregivers, and elderly care specialists on those platforms. It turned out to be surprisingly difficult. In most cases, searching resulted in only two-three suitable profiles found. What's more, even when it was possible to find such a profile, in the majority of cases it belonged to universal service provider offering cleaning, delivery, repairs, and caregiving services combined. That said, it could hardly be called a professional caregiver's profile. And that is what became the main finding of this phase of research.
+
+The importance of that issue lies in the specificity of caregiving services. Finding a caregiver
+is different from ordering a house-cleaning service as the matter concerns trust. In such cases,
+users need not just any person but one whose profile is relevant and reliable; they require clear
+experience, visible reviews, transparent pricing, and a secure communication channel. That is why
+generic marketplaces cannot satisfy these requirements. As they are rather universal, something
+more specialized is required - a marketplace for caregivers. 
+
+That was precisely what Qamqorshy project aimed for and that's why it concentrated on the following findings of its initial research: First of all, there is no specialized caregiving platform in Kazakhstan yet. Second, current
+marketplaces listings are insufficiently reliable and too scattered. Finally, any new platform for
+this category of services should pay much attention to trust and solve the related problems via
+careful verification, transparency, booking, and communication management.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{landing_no_login.jpg}
+    \caption{Public landing page of the Qamqorshy platform}
+    \label{fig:qamqorshy-landing-page}
+\end{figure}
+
+
+\subsubsection{Requirements Gathering}
+
+Upon defining the problem space, the team formulated the research into functional requirements. First, the requirements concerned the basic platform behaviors. Three different user roles were necessary: client, caregiver, and administrator. For clients, the platform should include registration, exploration of available caregivers, creation of appointments, communications with assigned caregivers, tracking of service quality, and leaving reviews. Caregiver should be able to create their own account, fill in their personal information, upload their verification documents, receive and accept appointments, discuss prices with a client, exchange messages, and make progress reports. Administrators would need monitoring of activities, document verification, and statistics overview capabilities.
+
+Second, the team highlighted a few non-functional requirements at the initial stage of development. These included the availability of the clear and comprehensible interface, as not all users would possess technical knowledge. Multilingualism was important since a caregiving application in Kazakhstan cannot operate with just one language. The privacy of private user data, including authentication information and messages, had to be ensured. Lastly, a modular approach to technical implementation was crucial, allowing frontend and backend components to evolve independently from each other.
+
+In order to remain within the reasonable scope of development, the team concentrated on those features which were important for the service flow itself. Such features included, but were not limited to, authentication, personal information management, caregivers' listing, appointment creation, appointment negotiation, messaging, reporting on quality, multilingual support, and administrator controls.
+
+\subsubsection{Agile Planning and Sprint Workflow}
+
+Tasks were structured as short sprints. Sprint tasks were designed, programmed, and tested. This ensured clarity since everybody knew the objective. Additionally, sprints decreased rework since any bad decisions made during them could be corrected in the next sprint without the need to identify problems late in the entire development process.
+
+Task management was conducted using Jira in a Kanban mode. Columns such as To Do, In Progress, Review, and Done provided information on bottlenecks in the task management system. If tasks accumulated in the review stage, it was time to focus on integration. If tasks in backend stopped progress in frontend work, tasks involving endpoints were prioritized over designing presentation layer tasks.
+
+Telegram and Discord were used to communicate. Meetings were crucial when frontend and backend had to align their contracts with each other. For instance, the booking contract had statuses transitions and price negotiations information and thus both parties had to reach agreement on what names should be used, how to update them, and show them to the customer.
+
+\subsubsection{Design Validation and Iterative Refinement}
+
+This project did not jump from its conception into implementation. Rather, before writing much code, there were design explorations on the structure of the interfaces, the path that users should take when using the app, and the relationships between the various components. Design was not considered to be mere ornamentation in this project but was taken seriously as a means of preventing confusion in the development phase.
+
+A number of components on the platform were altered as part of the iterative process. In particular, the booking process became much more streamlined following the decision to keep the steps simple and concise. The messaging component was made much more secure following the decision to tie it to actual booking activities rather than allow any sort of direct message. The logic behind the verification of caregivers also benefited greatly from the iterative process, as profile modifications and document submission would result in a pending verification state rather than manual database manipulation.
+
+\subsection{Design and Methodology}
+
+\subsubsection{System Architecture}
+
+Qamqorshy employs a client-server architecture in which there is an explicit delineation between the presentation layer, the application layer, and the data layer. The front end is constructed using Next.js and React, enabling developers to create file-based application routing and component-based interface construction \cite{nextjsapp,reactcomponents}. The back end is constructed using FastAPI and Python along with Pydantic models to facilitate structured request/response validations \cite{fastapifeatures,pydanticmodels}. Persistence storage is provided via PostgreSQL utilizing SQLAlchemy and Alembic migrations \cite{postgresql,sqlalchemyorm,alembicdocs}. This particular architecture was chosen as it enabled the developers to work on both the interface and the business logic simultaneously while maintaining consistency in the database layer.
+
+The front end renders pages, performs navigation, manages user actions, and integrates with the APIs. The back end is in charge of authentication, access control, business logic, and the management of the database. The database stores all the persistable entities including users, caregiver profiles, reservations, message threads, reviews, and quality improvements. These responsibilities simplified the design of the project as well as debugging.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{
+\begin{tikzpicture}[
+    box/.style={rectangle, draw=black!60, rounded corners=4pt, minimum width=3.8cm, minimum height=1.2cm, align=center, fill=blue!5, font=\small},
+    db/.style={rectangle, draw=black!60, rounded corners=4pt, minimum width=3.8cm, minimum height=1.2cm, align=center, fill=green!8, font=\small},
+    arr/.style={-{Stealth[length=3mm]}, thick}
+]
+\node[box] (browser) {User Browser};
+\node[box, right=2.8cm of browser] (frontend) {Next.js Frontend\\React + Tailwind CSS};
+\node[box, right=2.8cm of frontend] (backend) {FastAPI Backend\\Python + Pydantic};
+\node[db, below=2cm of backend] (database) {PostgreSQL Database\\SQLAlchemy + Alembic};
+
+\draw[arr] (browser) -- node[above, font=\footnotesize]{HTTPS} (frontend);
+\draw[arr] (frontend) -- node[above, font=\footnotesize]{REST API / JSON} (backend);
+\draw[arr] (backend) -- node[right, font=\footnotesize]{ORM Queries} (database);
+\end{tikzpicture}
+}
+\caption{High-level architecture of the Qamqorshy platform}
+\label{fig:qamqorshy-architecture}
+\end{figure}
+
+One tangible benefit from this architectural decision is the way authentication happens. For the frontend, there is a session cookie, and for the backend, there is validation of the token, returning just the data the user can access. This made it less redundant and helped make role-based behavior consistent.
+
+\subsubsection{Technology Stack}
+
+The chosen technologies were a compromise between development speed, clarity of code, and its real-world reliability. Technologies were chosen based on the documentation provided by the official frameworks for technologies utilized in the implementation process \cite{nextjsapp,typescript,tailwindutility,fastapifeatures,rfc7519}. The list of utilized technologies and reasons behind choosing them is shown in Table \ref{tab:stack}.
+
+\begin{table}[H]
+\centering
+\caption{Technology stack of the Qamqorshy platform}
+\label{tab:stack}
+\small
+\begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{2.5cm} >{\RaggedRight\arraybackslash}p{2.7cm} Y}
+\toprule
+\textbf{Layer} & \textbf{Technology} & \textbf{Purpose} \\
+\midrule
+Frontend & Next.js 16 & Server-rendered React application with file-based routing and structured page organization. \\
+Frontend UI & React 19 & Component-based user interface development. \\
+Styling & Tailwind CSS 4 & Utility-first styling for responsive and consistent design. \\
+Animation/UI & GSAP, Radix UI, lucide-react & Motion effects, accessible interface primitives, and consistent iconography. \\
+Frontend language & TypeScript 5 & Typed frontend code and safer contracts between page components and API helpers. \\
+Backend & FastAPI & High-performance Python web framework with clear API definitions. \\
+Backend validation & Pydantic 2 & Request and response validation for API safety and consistency. \\
+ORM & SQLAlchemy 2 & Object-relational mapping between Python models and PostgreSQL tables. \\
+Migrations & Alembic & Versioned database migration management. \\
+Database & PostgreSQL & Persistent relational storage for platform data. \\
+Security & passlib[bcrypt], python-jose & Password hashing and JWT token generation. \\
+Version control & Git & Collaborative source code management. \\
+\bottomrule
+\end{tabularx}
+\normalsize
+\end{table}
+
+The stack proved ideal for use by the student team in their software development project due to its provision of up-to-date developer tools without adding any unnecessary complexity. For instance, FastAPI automatically validated the incoming request data, which helped save time and cut down the number of errors. In contrast, Next.js offered a neat page structure and easy routing to the front-end code.
+
+\subsubsection{Project Structure}
+
+The codebase consists of two major sections: frontend project and backend project. Such division reflects system architecture and separation of concerns.
+
+The frontend project holds application pages, reusable UI components, widgets, authentication helpers, API helpers, and translator. Among important routes there are the landing page, login page, register page, user dashboard, booking page, profile page, caregivers list, caregiver info page, open jobs page, jobs detail page, messages page, quality check page, reviews page, and admin console.
+
+The backend project is structured around API route modules, database models, schemas, and system configuration. The routes layer is built using separate modules that correspond to areas like authentication, users, profiles, caregivers, booking, messages, reviews, language choice, quality update, admin stats, and document verification. Such approach made the code more readable since each route module was related only to one domain area rather than contained unrelated logic in a single
+
+\begin{figure}[H]
+\centering
+\resizebox{0.92\textwidth}{!}{
+\begin{tikzpicture}[
+    folder/.style={rectangle, draw=black!60, rounded corners=3pt, fill=orange!7, minimum width=4.2cm, minimum height=1cm, align=center, font=\small},
+    arr/.style={-{Stealth[length=2.5mm]}, thick}
+]
+\node[folder] (root) {Qamqorshy Project};
+\node[folder, below left=1.8cm and 1.4cm of root, text width=5.2cm] (front) {Frontend project: \texttt{qamqorly2}\\Pages, components, widgets, shared UI, API helpers};
+\node[folder, below right=1.8cm and 1.4cm of root, text width=5.2cm] (back) {Backend project: \texttt{backend\_fastapi}\\Routes, schemas, models, core config, migrations};
+\node[folder, below=1.8cm of front, text width=5.4cm] (frontpages) {Main frontend pages\\Home, auth, dashboard, book, caregivers, jobs, profile, messages, quality, reviews, admin};
+\node[folder, below=1.8cm of back, text width=5.4cm] (backmodules) {Main backend modules\\Auth, users, profile, caregivers, bookings, messages, reviews, quality, language, admin, verification};
+
+\draw[arr] (root) -- (front);
+\draw[arr] (root) -- (back);
+\draw[arr] (front) -- (frontpages);
+\draw[arr] (back) -- (backmodules);
+\end{tikzpicture}
+}
+\caption{Simplified project structure of Qamqorshy}
+\label{fig:qamqorshy-structure}
+\end{figure}
+
+\subsubsection{User Roles and UML-Oriented Design}
+
+There are three major system roles for the platform to operate. Each role comes with its own purpose and a separate set of permissible activities.
+
+\begin{itemize}[leftmargin=1.5cm]
+    \item \textbf{Client} performs actions of registration, maintenance of personal account, viewing of available caregivers, making bookings, negotiation of bookings, exchange of booking-related messages, reading quality updates on assigned bookings, and writing reviews for completed bookings.
+    \item \textbf{Caregiver} becomes registered as a specialist, sets up service categories and hourly rate, submits necessary verification documents, accepts or negotiates bookings, communicates with assigned clients, and writes quality updates on non-completed assigned bookings.
+    \item \textbf{Administrator} analyzes statistics of the platform, reviews verification documents submitted by caregivers, and also modifies the caregiver’s verification status via the administrator channel.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.95\textwidth}{!}{
+\begin{tikzpicture}[
+    actor/.style={rectangle, draw=black!70, rounded corners=4pt, minimum width=2.8cm, minimum height=0.9cm, align=center, fill=blue!6, font=\small\bfseries},
+    usecase/.style={ellipse, draw=black!60, minimum width=3.3cm, minimum height=0.85cm, align=center, fill=gray!8, font=\footnotesize},
+    line/.style={draw=black!50}
+]
+\node[actor] (client) at (0,0) {Client};
+\node[actor] (caregiver) at (0,-4) {Caregiver};
+\node[actor] (admin) at (0,-8) {Administrator};
+
+\node[usecase] (register) at (6,1) {Register and login};
+\node[usecase] (booking) at (6,-0.5) {Create and manage booking};
+\node[usecase] (message) at (6,-2) {Send messages};
+\node[usecase] (quality) at (6,-3.5) {Publish / view quality updates};
+\node[usecase] (review) at (6,-5) {Leave / view reviews};
+\node[usecase] (verify) at (6,-6.5) {Upload / review verification documents};
+\node[usecase] (stats) at (6,-8) {View platform statistics};
+
+\draw[line] (client) -- (register);
+\draw[line] (client) -- (booking);
+\draw[line] (client) -- (message);
+\draw[line] (client) -- (quality);
+\draw[line] (client) -- (review);
+
+\draw[line] (caregiver) -- (register);
+\draw[line] (caregiver) -- (booking);
+\draw[line] (caregiver) -- (message);
+\draw[line] (caregiver) -- (quality);
+\draw[line] (caregiver) -- (review);
+\draw[line] (caregiver) -- (verify);
+
+\draw[line] (admin) -- (verify);
+\draw[line] (admin) -- (stats);
+\end{tikzpicture}
+}
+\caption{UML-style overview of system roles and main use cases}
+\label{fig:qamqorshy-usecases}
+\end{figure}
+
+The division of responsibilities is also seen in the backend permissions. The clients cannot confirm the caregivers. The caregivers cannot access the stats of the administrators. The administrators cannot use the profile editing process that other users use. The team was able to keep the system predictable through such boundaries.
+
+\subsubsection{Database Scheme}
+
+The schema captures real-world entities necessary for the workflow of caregiving. In the middle of the schema lies the table called \texttt{users}, where general account data like email, hashed password, name, phone number, and role will be stored. Then role-specific data is kept in separate profile tables.
+
+For clients, there is \texttt{client\_profiles} table that stores information unique for each specific user account. For specialists, there is \texttt{caregiver\_profiles} table that contains biography, experience, hourly price of work, types of cares supported, and overall verification state of the caregiver. Clients can specify care recipient in \texttt{care\_recipients} table where it will be possible to add information about a kid, a pet, or an older person who will need several sessions of care.
+
+The \texttt{bookings} table becomes the working heart of the app. Here there is information about linking client and caregiver, care type chosen, scheduling, note, tasks and checklist, agreed cost, current status of the care session,
+timestamps, and other data. All other tables are directly dependent on the booking. Messages are related to booking, review is created for completed booking, quality update is added to booked sessions, and ignored booking table will contain caregiver's refusal to take an open request. This structure reflects the workflow of the application correctly.
+
+For the improved verification workflow, we have created a new \texttt{verification\_documents} table. Each entry here will be related to one caregiver profile and will include information about document type, path to file, original filename, MIME type, review result, administrator comment, review timestamps, and reviewing adminstrator. The caregiver profile still contains old-style fields \texttt{idCardUrl} and \texttt{diplomaUrl} but in our current implementation we are using verification document records only.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.98\textwidth}{!}{
+\begin{tikzpicture}[
+    entity/.style={rectangle, draw=black!70, rounded corners=3pt, minimum width=3.7cm, minimum height=1cm, align=center, fill=yellow!10, font=\small},
+    arr/.style={-{Stealth[length=2.5mm]}, thick}
+]
+\node[entity, text width=4.1cm] (users) at (0,0) {users\\id, email, passwordHash\\fullName, phone, role};
+\node[entity, text width=4cm] (clientp) at (-5.7,-2.5) {client\_profiles\\id, userId\\address, about};
+\node[entity, text width=4.4cm] (caregiverp) at (5.7,-2.5) {caregiver\_profiles\\id, userId, bio\\hourlyRate, categories\\verificationStatus};
+\node[entity, text width=4.2cm] (bookings) at (0,-3.9) {bookings\\clientId, caregiverId\\serviceType, scheduledAt\\duration, price, status};
+\node[entity, text width=4cm] (recipients) at (-5.7,-5.5) {care\_recipients\\clientProfileId, name\\serviceType, age, notes};
+\node[entity, text width=4cm] (messages) at (5.7,-5.5) {messages\\senderId, receiverId\\bookingId, body\\attachmentUrl};
+\node[entity, text width=4cm] (quality) at (-5.7,-8.2) {quality\_updates\\bookingId, caregiverId\\text, checklist};
+\node[entity, text width=4cm] (reviews) at (0,-8.2) {reviews\\bookingId, authorId\\caregiverId, rating, text};
+\node[entity, text width=4cm] (ignored) at (5.7,-8.2) {ignored\_bookings\\bookingId, caregiverId};
+\node[entity, text width=4.3cm] (verdocs) at (0,-10.9) {verification\_documents\\caregiverProfileId, documentType\\fileUrl, status\\adminComment, reviewedAt};
+
+\draw[arr] (users.south west) -- (clientp.north east);
+\draw[arr] (users.south east) -- (caregiverp.north west);
+\draw[arr] (users.south) -- (bookings.north);
+\draw[arr] (clientp.south) -- (recipients.north);
+\draw[arr] (bookings.south west) -- (quality.north east);
+\draw[arr] (bookings.south) -- (reviews.north);
+\draw[arr] (bookings.south east) -- (ignored.north west);
+\draw[arr] (bookings.east) -- (messages.west);
+\draw[arr] (caregiverp.south west) |- (verdocs.north east);
+\end{tikzpicture}
+}
+\caption{Simplified database scheme of the Qamqorshy platform}
+\label{fig:qamqorshy-erd}
+\end{figure}
+
+This schema also contains one table, which enables an important part of workflow on a minor level: \texttt{ignored\_bookings}. With this table, caregivers have the possibility to ignore any booking they do not wish to accept. This may seem to be a small feature, yet it contributes to usability since caregivers do not have to ignore the same request multiple times.
+
+\subsubsection{Workflow Design}
+
+The booking process was one of the most essential processes of the system design as it links almost all main functions together. The client selects a type of care, puts in booking details and specifies whether the chosen caregiver should be specified. In case no price was inputted manually by the client, the back-end calculates the price according to pre-set rates of child care, pet care or elderly care services.
+
+If the booking is created, two ways are available. First, if the caregiver has not been set yet, the booking becomes visible among available requests. The caregiver is able to either accept the request or make a counter-offer. In case the caregiver has been already specified in advance, he/she may proceed with responding to the booking. It is also possible to negotiate: the caregiver may change the suggested price and the client may either accept it, give another price or even reject it.
+
+If the booking becomes attached to the caregiver, messaging becomes available for both participants until the booking becomes inactive. Caregiver is also able to submit quality updates about the ongoing booking until it gets completed. Then the client may
+submit his/her review. Thus, a consistent life cycle was introduced to any service request.
+
+The verification process is designed to take place manually. Uploaded files are stored by the system and information about reviews is kept. At the same time, an administrator is supposed to go through uploaded files visually and record his/her decision on whether the document is approved or rejected. At the end, it is still possible to overrule the decision of the caregiver.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.95\textwidth}{!}{
+\begin{tikzpicture}[
+    step/.style={rectangle, draw=black!60, rounded corners=4pt, minimum width=4.6cm, minimum height=0.9cm, align=center, fill=blue!5, font=\small},
+    decision/.style={diamond, draw=black!60, aspect=2.2, minimum width=4.8cm, minimum height=1.2cm, align=center, fill=orange!8, font=\footnotesize},
+    arr/.style={-{Stealth[length=2.5mm]}, thick}
+]
+\node[step] (start) at (0,0) {Client creates booking};
+\node[decision] (assign) at (0,-2.2) {Specific caregiver selected?};
+\node[step] (open) at (-5.2,-4.6) {Booking appears in open requests};
+\node[step] (direct) at (5.2,-4.6) {Booking sent to selected caregiver};
+\node[decision] (caregiver) at (0,-7.1) {Caregiver accepts, counters, or declines?};
+\node[step] (accepted) at (-5.2,-9.8) {Booking accepted};
+\node[step] (counter) at (5.2,-9.8) {Counter-offer sent to client};
+\node[step] (cancelled) at (-5.2,-12.4) {Booking canceled or ignored};
+\node[decision] (client) at (5.2,-12.4) {Client accepts, counters, or cancels?};
+\node[step] (clientcounter) at (0,-14.9) {Client sends counter-offer};
+\node[step] (service) at (0,-17.4) {Active service: messaging and quality updates};
+\node[step] (completed) at (0,-19.9) {Caregiver completes booking};
+\node[step] (review) at (0,-22.4) {Client leaves review};
+
+\draw[arr] (start) -- (assign);
+\draw[arr] (assign) -- node[above left, font=\footnotesize]{No} (open);
+\draw[arr] (assign) -- node[above right, font=\footnotesize]{Yes} (direct);
+\draw[arr] (open) |- (caregiver.west);
+\draw[arr] (direct) |- (caregiver.east);
+\draw[arr] (caregiver) -- node[above left, font=\footnotesize]{Accept} (accepted);
+\draw[arr] (caregiver) -- node[above right, font=\footnotesize]{Counter} (counter);
+\draw[arr] (caregiver) -- node[left, font=\footnotesize]{Decline} (cancelled);
+\draw[arr] (accepted) |- (service.west);
+\draw[arr] (counter) -- (client);
+\draw[arr] (client) -- node[right, font=\footnotesize]{Cancel} (cancelled);
+\draw[arr] (client) -- node[left, font=\footnotesize]{Counter} (clientcounter);
+\draw[arr] (client) |- node[pos=0.25, right, font=\footnotesize]{Accept} (service.east);
+\draw[arr] (clientcounter) |- (caregiver.south);
+\draw[arr] (service) -- (completed);
+\draw[arr] (completed) -- (review);
+\end{tikzpicture}
+}
+\caption{Booking workflow of the Qamqorshy platform}
+\label{fig:qamqorshy-booking-workflow}
+\end{figure}
+
+\subsubsection{UI Design and Color Palette}
+
+Design visuals of Qamqorshy were designed to represent such qualities as calmness, reliability, and warmth. These qualities were not selected arbitrarily. An interface of a caregiving service shouldn't be similar to a marketplace or an administration panel, where one makes important business decisions. Users of the caregiving service make decisions regarding the people who will come into their house and care for elderly relatives.
+
+It was therefore decided to select colors that would evoke feelings of calmness, comfort, and warmth. Implementation of frontend demonstrates the right choice. Colors of cream, warm gold, brown, and navy were successfully repeated multiple times. It is possible to say that colors chosen complement each other due to the contrast they generate.
+
+\begin{table}[H]
+\centering
+\caption{Main colors used in the Qamqorshy interface}
+\label{tab:colors}
+\begin{tabular}{l l l}
+\toprule
+\textbf{Color name} & \textbf{Hex code} & \textbf{Typical use} \\
+\midrule
+Warm Gold & \texttt{\#d0a144} & Active highlights, icons, decorative emphasis \\
+Soft Brown & \texttt{\#8d6241} & Main buttons, links, secondary accents \\
+Deep Navy & \texttt{\#2d3147} & Headings, core text, strong contrast elements \\
+Soft Cream & \texttt{\#fffdf9} & Main background areas and cards \\
+Light Linen & \texttt{\#f7f1ea} & Section backgrounds and soft contrast blocks \\
+Border Sand & \texttt{\#e7dbcf} & Borders, separators, input outlines \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Typography and spacing contribute to the ease of reading. Large headlines and clear sections increase the scanability of the landing page. Rounding off corners, applying soft shadows, and using adequate white space soften the mechanical look of the platform. Each of these factors on its own might appear inconsequential, but they combine to increase comfort and lessen cognitive overload.
+
+\subsection{Implementation}
+
+\subsubsection{Frontend Implementation}
+
+The frontend of Qamqorshy was built using Next.js, which leverages React components for building the UI and Tailwind CSS for styling. The application architecture consists of page components within the \texttt{app/} folder. These pages are related to different user screens, including the landing page, registration page, login page, dashboard, booking form, profile page, messages page, caregivers list, caregiver details page, open jobs page, job details page, quality updates page, reviews page, and admin page.
+
+The landing page is responsible for providing information about the platform, along with the various types of care being provided, namely children, pets, and elderly care. The dashboard page changes according to the role of the current user and shows booking lists alongside message and review counters. The profile page provides a way for users to change their information, whereas caregivers are also able to fill their professional details such as biography, categories, hourly fee, and verification papers.
+
+REST APIs are used for communication between the front-end and back-end components. Various helper functions are defined for making requests, passing session tokens, and serving server-side rendered content when necessary. This approach helps eliminate code repetition since page components do not have to repeatedly define the logic behind requests to the server. Rather, API helpers can be used.
+
+\subsubsection{Backend Implementation}
+
+The back-end was built using FastAPI due to its ability to provide a clear syntax to describe endpoints, validate request data, and ensure the structure of responses. The app main file registers route modules for all major aspects of the system:
+
+\begin{itemize}[leftmargin=1.5cm]
+    \item authentication,
+    \item users and dashboards,
+    \item profile management,
+    \item caregiver listing and verification,
+    \item booking management,
+    \item messaging,
+    \item reviews,
+    \item quality updates,
+    \item language preference,
+    \item administrator statistics,
+    \item verification document upload and review.
+\end{itemize}
+
+Such a modular structure mirrors actual product areas. Each file includes routing code for only one business logic aspect. For instance, the bookings module is responsible for creating, listing, retrieving the available bookings, accepting, countering, responding to the clients, denying/cancelling the booking, updating its status, and retrieving booking by id. The users module provides the current user's information, dashboards data aggregation, getting the user details, and listing the users which have active assigned bookings and thus can communicate in chat. The messages module covers text messages and images attachment to it. Reviews can be posted only after booking completion. Moreover, it should be noted that a customer can leave only one review for a particular booking. Quality module checks if the user who posted the update is the assigned caregiver for the certain booking. Finally, the verification documents module is responsible for the caregiver side uploading, listing, and deleting; administrators' side listing and reviewing.
+
+Dependency injection has been used for such tasks as providing database session and current user authentication information to handlers. Using DI allows us to reduce handlers' size and make testing much easier. More importantly, it helps to maintain security checks uniform across the entire API.
+
+\subsubsection{Authentication and Authorization}
+
+In Qamqorshy, authentication is done via JSON Web Tokens that are kept in HTTP-only cookies. The JSON Web Token is a standard compact representation of a set of claims transferred between two parties \cite{rfc7519}. Whenever a user registers or successfully logs in, the backend generates a token and sets a cookie.
+
+The fact that the cookie is HTTP-only makes any malicious activities on behalf of the client side impossible, since no JavaScript running in a browser can access the token.
+
+Additionally, the registration process contains role-specific logic. Whenever a new user is registering themselves as a caregiver, the backend requires a minimum of one chosen category along with a valid hourly rate. In response, a caregiver profile is automatically created. For the client user role, the backend will generate a client profile automatically. Thus, onboarding process becomes much simpler thanks to preparing all account and profile structure during the registration.
+
+Authorization is done based on roles. Whenever the user performs any action, the backend checks the current user role to allow only relevant actions to take place. Only the client users can book services and leave reviews. Caregivers are able to accept booked services, make counter-offers, and upload their verification document. Only administrators have access to the system statistics, verification documents of caregivers, and can update caregiver verification statuses.
+
+\subsubsection{Core Functional Features}
+
+Some of the major features of the platform are described below. All of them are realized through implemented code.
+
+\paragraph{1. User Registration and Login.}
+The platform allows creating user accounts with role distinction between clients and caregivers. At registration, the backend generates the account, hashes the password, creates a profile, and logs the user in right away. On login, the system checks the entered credentials and returns an authentication token. Another function of the authentication module is logout, which resets the session cookie.
+
+\paragraph{2. Caregiver Profiles and Verification.}
+Caregivers can manage a profile including such information as biography, experience, hourly rate, and services offered. In addition, caregivers have a specific verification section where they can upload identity and qualification documents. Each document becomes a verification record separately. Administrators check all the records manually, confirm or decline, and optionally provide an explanation in the comment. The verification status of a caregiver depends on required reviewed documents, but the administrator module also provides for manual status change for administrative reasons.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{care_profile.jpg}
+\caption{Caregiver profile page with editable details and verification document upload}
+\label{fig:qamqorshy-caregiver-profile}
+\end{figure}
+
+\paragraph{3. Caregiver Search and Detailed View.}
+The client is able to access a list of available caregivers. Furthermore, the client can view the caregiver’s details. In addition to basic information, such as caregiver's name and price, the backend retrieves additional data from the database, including number of completed jobs and reviews. This approach provides more context than just name and price for a caregiving platform.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{caregivers_list.jpg}
+\caption{Caregiver listing page used by clients to browse available specialists}
+\label{fig:qamqorshy-caregiver-list}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{caregiver_profile_fromClientSide.jpg}
+\caption{Detailed caregiver profile page with pricing, reviews, and booking action}
+\label{fig:qamqorshy-caregiver-detail}
+\end{figure}
+
+\paragraph{4. Booking Creation.}
+The client has an opportunity to book a certain service (child care, pet care, or senior support). Bookings include information about service type, date and time, duration, any notes, caregiver choice if needed, tasks to be done, checklists, place (address), and price. The backend automatically calculates price if the client did not provide one.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{booking_service_steps.jpg}
+\caption{Booking creation flow: selecting the care service type}
+\label{fig:qamqorshy-booking-step-service}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{booking_service_steps2.jpg}
+\caption{Booking creation flow: selecting a specific caregiver or posting the request openly}
+\label{fig:qamqorshy-booking-step-caregiver}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{booking_details.jpg}
+\caption{Booking creation flow: visit details, checklist, address, and offered price}
+\label{fig:qamqorshy-booking-step-details}
+\end{figure}
+
+\paragraph{5. Booking Negotiation.}
+Another robust function of the system is the possibility for a caregiver to accept the offered booking price or offer another price. The client will be able to accept the price, suggest a new price or refuse the booking altogether. Such functionality mimics the real-life scenario
+of service negotiating instead of imposing a strict one-price-only approach.
+
+\paragraph{6. Available Booking Feed.}
+Caregivers will be able to see the available (non-assigned) bookings which they can handle. They will be able to search among them by services provided. In case a caregiver decides not to do any booking he can ignore it so that the booking won't bother him anymore. Administrators will be able to look at the available bookings feed for control purposes.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{job_marketplace.jpg}
+\caption{Open booking marketplace where caregivers can review and accept client requests}
+\label{fig:qamqorshy-job-marketplace}
+\end{figure}
+
+\paragraph{7. Booking-Scoped Messaging.}
+Messaging here is limited to ongoing conversations related to specific bookings made by specific users. Such limitation was introduced to prevent spamming, assure privacy and make sure that messaging relates to some kind of service activity. The message module includes the possibility to upload images and validates the file type and size; the backend includes a user list of users participating in ongoing conversations related to the bookings.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{chat.jpg}
+\caption{Booking-scoped messaging interface between client and caregiver}
+\label{fig:qamqorshy-chat}
+\end{figure}
+
+\paragraph{8. Quality Updates During Service.}
+Caregivers will be able to publish quality updates regarding bookings assigned to them as long as those bookings haven't been finished yet. Those updates will be textual and include information presented in a checklist form. Such functionality allows for establishing some trust and transparency between a client and caregiver – it can be useful if a client wishes to get reassurance that his request goes well.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{quality_control_fromCaregiverSide.jpg}
+\caption{Quality update page where the caregiver reports service progress during an active booking}
+\label{fig:qamqorshy-quality-updates}
+\end{figure}
+
+\paragraph{9. Reviews and Ratings.}
+Once the booking reaches the completed stage, the client will be able to leave a rating and add the review text regarding his service experience. The system has two rules to protect against possible manipulations with reviews and ratings: the booking should belong to the person who leaves review and the same person cannot have more than one review for one booking. Future reviews will be included into caregiver's data page for other users' consideration.
+
+\paragraph{10. Role-Based Dashboards.}
+The dashboard changes according to the current role being used. It will show booking data as well as message and review counts. Clients will see their own booking requests only, caregivers will see bookings assigned to them, and administrators will see all bookings in the system. Thus every user gets a brief overview without needing to go to many different pages.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{admin_dashboard.jpg}
+\caption{Administrator dashboard with operational statistics and booking overview}
+\label{fig:qamqorshy-admin-dashboard}
+\end{figure}
+
+\paragraph{11. Administrator Panel.}
+The administrator panel will show the number of users in the system, number of bookings and number of reviews left. There will also be a section for looking at uploaded caregiver's verification documents, adding reviewer's comment and changing the status of document to approved/rejected. Administrators will also be able to update a caregiver's overall verification status using the special administrative channel.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{admin_verification.jpg}
+\caption{Administrator verification queue for reviewing uploaded caregiver documents}
+\label{fig:qamqorshy-admin-verification}
+\end{figure}
+
+\paragraph{12. Multilingual Support.}
+The system provides the language selection logic and remembers the chosen language using cookies. Only the supported locales (Kazakh, Russian, English) are accepted and set as \texttt{lang} and \texttt{NEXT\_LOCALE} cookies in order to preserve deterministic behavior. It's especially crucial to provide such an ability in Kazakhstan where users expect to deal with the system in their own language.
+
+
+\subsubsection{Security and Data Integrity}
+
+The security considerations were highly dependent on the type of the application. Since the application deals with personal information, messages and caregiving related data, then there should be adequate measures of protection of that information.
+
+All passwords used in the application are encrypted through bcrypt. Tokens are secured in the form of an HTTP-only cookie. API payload is also validated using Pydantic while the route handlers check the authorization role before any action takes place. Foreign keys are applied to the database to maintain relational integrity in the tables of users, profiles, bookings, messages, and reviews. This ensures that there is no way to hack or exploit the data.
+
+The validation is also employed to ensure that the operational logic is protected. The request for making booking should have a date in the future with a positive duration. The caregiver registration has to be made with a minimum of one category and hourly rate greater than zero. The text message should have meaningful content, quality update cannot be left blank and verification review should include valid document status. Such restrictions minimize inconsistencies and manipulation of the data in the application.
+
+Lastly, functional integrity rules are enforced in order to provide data consistency. There should be a mutual relationship between the participants in the communication, meaning that messages can be exchanged only between users in the booking. Similarly, the review can be made only when the booking is completed and the quality update can be done by the caregiver alone.
+
+\subsubsection{Testing and Validation}
+
+Testing occurred throughout development and not just at its conclusion. The backend endpoints were tested by making requests with both valid and invalid data, including failed logins, required fields not provided, forbidden roles performing certain actions, and invalid booking transitions. The frontend was tested by visiting all main pages, validating the appropriate rendering by roles, testing the page permissions and ensuring that information displayed on the interface came from the API.
+
+Particular attention was paid to the end service flow since this is where numerous modules interact with one another. The usual flow validation involved such steps as registration, login, making a booking, accepting/negotiating a booking as a caregiver, messaging, making quality updates, completing the booking process, and leaving reviews. This flow validation was necessary since checking individual pages could not identify all possible issues integration issue.
+
+\subsection{Chapter Summary}
+
+The chapter has provided an overview of the Qamqorshy platform's design and methodology from the definition of the problem to implementation details. First, there was the identification of a niche that existed in the market in Kazakhstan because there were no platforms specifically devoted to caregiving services. In addition, the existing marketplaces had very general caregiver listings that were too broad to instill confidence among their users. Therefore, Qamqorshy was created to be a platform devoted to childcare, pet care, and elderly care services.
+
+This chapter explained the Agile development approach, the chosen architecture, the technology stack used, the project structure, the database structure, the workflow of the project, the visual design, and the key functional modules incorporated into the platform. This is how a platform was created that has role-based access control, structured booking, negotiations, communications, verifications, reviews, and multiple language options in one integrated solution.
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+
+\begin{thebibliography}{99}
+
+\bibitem{agilemanifesto}
+Agile Manifesto Authors, ``Principles behind the Agile Manifesto,'' [Online]. Available: \url{https://agilemanifesto.org/principles}. [Accessed: Apr. 15, 2026].
+
+\bibitem{naimi}
+Naimi.kz, ``Naimi.kz service marketplace,'' [Online]. Available: \url{https://naimi.kz/}. [Accessed: Apr. 15, 2026].
+
+\bibitem{olx}
+OLX Kazakhstan, ``OLX.kz classifieds and services platform,'' [Online]. Available: \url{https://www.olx.kz/}. [Accessed: Apr. 15, 2026].
+
+\bibitem{nextjsapp}
+Vercel, ``Next.js Documentation: App Router,'' [Online]. Available: \url{https://nextjs.org/docs/app}. [Accessed: Apr. 17, 2026].
+
+\bibitem{reactcomponents}
+Meta Open Source, ``React Documentation: Describing the UI,'' [Online]. Available: \url{https://react.dev/learn/describing-the-ui}. [Accessed: Apr. 18, 2026].
+
+\bibitem{typescript}
+Microsoft, ``TypeScript: JavaScript with Syntax for Types,'' [Online]. Available: \url{https://www.typescriptlang.org/}. [Accessed: Apr. 18, 2026].
+
+\bibitem{tailwindutility}
+Tailwind Labs, ``Tailwind CSS Documentation: Styling with Utility Classes,'' [Online]. Available: \url{https://tailwindcss.com/docs/utility-first}. [Accessed: Apr. 20, 2026].
+
+\bibitem{fastapifeatures}
+FastAPI, ``FastAPI Documentation: Features,'' [Online]. Available: \url{https://fastapi.tiangolo.com/features/}. [Accessed: Apr. 20, 2026].
+
+\bibitem{pydanticmodels}
+Pydantic, ``Pydantic Documentation: Models,'' [Online]. Available: \url{https://docs.pydantic.dev/latest/concepts/models/}. [Accessed: Apr. 21, 2026].
+
+\bibitem{sqlalchemyorm}
+SQLAlchemy, ``SQLAlchemy 2.0 Documentation: ORM,'' [Online]. Available: \url{https://docs.sqlalchemy.org/20/orm/}. [Accessed: Apr. 21, 2026].
+
+\bibitem{alembicdocs}
+SQLAlchemy, ``Alembic Documentation,'' [Online]. Available: \url{https://alembic.sqlalchemy.org/}. [Accessed: Apr. 21, 2026].
+
+\bibitem{postgresql}
+PostgreSQL Global Development Group, ``PostgreSQL: The World's Most Advanced Open Source Relational Database,'' [Online]. Available: \url{https://www.postgresql.org/}. [Accessed: Apr. 21, 2026].
+
+\bibitem{rfc7519}
+M. Jones, J. Bradley, and N. Sakimura, ``RFC 7519: JSON Web Token (JWT),'' Internet Engineering Task Force, 2015. [Online]. Available: \url{https://datatracker.ietf.org/doc/rfc7519/}. [Accessed: Apr. 21, 2026].
+
+\end{thebibliography}
+
+
+
+\end{document}

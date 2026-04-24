@@ -27,6 +27,7 @@ export function getDictionary(lang: Lang) {
         login: 'Войти',
         register: 'Регистрация',
         dashboard: 'Кабинет',
+        profile: 'Профиль',
       },
       common: {
         roleClient: 'Клиент',
@@ -108,6 +109,7 @@ export function getDictionary(lang: Lang) {
         login: 'Login',
         register: 'Register',
         dashboard: 'Dashboard',
+        profile: 'Profile',
       },
       common: {
         roleClient: 'Client',
@@ -189,6 +191,7 @@ export function getDictionary(lang: Lang) {
         login: 'Кіру',
         register: 'Тіркелу',
         dashboard: 'Кабинет',
+        profile: 'Профиль',
       },
       common: {
         roleClient: 'Клиент',

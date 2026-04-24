@@ -121,9 +121,6 @@ export default async function DashboardPage() {
         <Link href="/messages" className="rounded-2xl border border-[#d7c7b8] bg-white px-6 py-2.5 text-sm font-bold text-[#8d6241] hover:bg-slate-50 transition-all sm:px-8 sm:py-3">
           {tx.openMessages}
         </Link>
-        <Link href="/profile" className="rounded-2xl border border-[#d7c7b8] bg-white px-6 py-2.5 text-sm font-bold text-[#8d6241] hover:bg-slate-50 transition-all sm:px-8 sm:py-3">
-          {tx.profile}
-        </Link>
         {user.role === 'ADMIN' && (
           <Link href="/admin" className="rounded-2xl border border-[#d7c7b8] bg-white px-6 py-2.5 text-sm font-bold text-[#8d6241] hover:bg-slate-50 transition-all sm:px-8 sm:py-3">
             {tx.adminPanel}

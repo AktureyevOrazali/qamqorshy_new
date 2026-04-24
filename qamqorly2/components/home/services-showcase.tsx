@@ -12,13 +12,18 @@ type ServiceCard = {
   title: string
   summary: string
   rate: string
-  bullets: string[]
+  includesLabel: string
+  includes: string[]
+  bestForLabel: string
+  bestFor: string
 }
 
 type ServicesShowcaseProps = {
   eyebrow: string
   title: string
   line: string
+  detailsCta: string
+  closeLabel: string
   serviceCards: ServiceCard[]
   ctaText: string
   ctaHref: string
@@ -34,6 +39,8 @@ export default function ServicesShowcase({
   eyebrow,
   title,
   line,
+  detailsCta,
+  closeLabel,
   serviceCards,
   ctaText,
   ctaHref,
@@ -67,8 +74,8 @@ export default function ServicesShowcase({
       <div className="flex h-full flex-col">
         <div className="flex flex-col gap-4 border-b border-[#ecdfd2] pb-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8d6241]">{eyebrow}</p>
-            <h2 className="mt-3 font-serif text-[1.9rem] font-semibold tracking-[-0.05em] text-[#2d3147] sm:text-[2.8rem]">
+            <p className="text-xs font-semibold uppercase text-[#8d6241]">{eyebrow}</p>
+            <h2 className="mt-3 font-serif text-[1.9rem] font-semibold text-[#2d3147] sm:text-[2.8rem]">
               {title}
             </h2>
           </div>
@@ -87,17 +94,20 @@ export default function ServicesShowcase({
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8d6241]">Category</p>
-                    <h3 className="mt-3 font-serif text-[1.5rem] font-semibold tracking-[-0.04em] text-[#2d3147] sm:text-[1.6rem]">{item.title}</h3>
+                    <h3 className="font-serif text-[1.5rem] font-semibold text-[#2d3147] sm:text-[1.6rem]">{item.title}</h3>
                   </div>
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f4ebe1] text-[#8d6241] transition-transform duration-300 group-hover:scale-110">
                     <Icon className="h-5 w-5" />
                   </span>
                 </div>
                 <p className="mt-4 max-w-[28ch] text-sm leading-6 text-slate-600">{item.summary}</p>
+                <div className="mt-4 space-y-2">
+                  <p className="text-xs font-semibold uppercase text-[#8d6241]">{item.bestForLabel}</p>
+                  <p className="text-sm leading-6 text-slate-600">{item.bestFor}</p>
+                </div>
                 <div className="mt-auto pt-5">
                   <span className="inline-flex items-center gap-2 rounded-full border border-[#eadbcf] bg-[#fffdfa] px-3 py-1.5 text-sm font-medium text-[#8d6241]">
-                    Explore details
+                    {detailsCta}
                     <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                   </span>
                 </div>
@@ -108,7 +118,7 @@ export default function ServicesShowcase({
       </div>
 
       <div
-        className={`fixed inset-0 z-[70] flex items-end bg-[rgba(34,30,27,0.45)] px-3 pb-3 pt-20 transition-all duration-300 sm:items-center sm:px-4 sm:py-4 ${
+        className={`fixed inset-0 z-[70] flex items-center justify-center bg-[rgba(34,30,27,0.45)] px-3 py-4 transition-all duration-300 ${
           activeCard ? 'pointer-events-auto opacity-100 backdrop-blur-sm' : 'pointer-events-none opacity-0'
         }`}
         onClick={() => setActiveType(null)}
@@ -124,8 +134,7 @@ export default function ServicesShowcase({
             <>
               <div className="flex items-start justify-between gap-4 border-b border-[#eadbcf] pb-5">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8d6241]">Care details</p>
-                  <h3 className="mt-3 font-serif text-[1.85rem] font-semibold tracking-[-0.04em] text-[#2d3147] sm:text-[2.5rem]">
+                  <h3 className="font-serif text-[1.85rem] font-semibold text-[#2d3147] sm:text-[2.5rem]">
                     {activeCard.title}
                   </h3>
                   <p className="mt-4 max-w-2xl text-sm leading-6 text-slate-600">{activeCard.summary}</p>
@@ -134,7 +143,7 @@ export default function ServicesShowcase({
                   type="button"
                   onClick={() => setActiveType(null)}
                   className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#eadbcf] bg-white/80 text-[#8d6241] transition hover:bg-white"
-                  aria-label="Close details"
+                  aria-label={closeLabel}
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -142,23 +151,20 @@ export default function ServicesShowcase({
 
               <div className="mt-5 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
                 <div className="rounded-[1.4rem] border border-white/80 bg-white/72 p-4 sm:rounded-[1.6rem] sm:p-5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8d6241]">What this care includes</p>
+                  <p className="text-xs font-semibold uppercase text-[#8d6241]">{activeCard.includesLabel}</p>
                   <div className="mt-4 space-y-3">
-                    {activeCard.bullets.map((bullet) => (
-                      <div key={bullet} className="flex items-start gap-3 text-sm leading-6 text-slate-600">
+                    {activeCard.includes.map((item) => (
+                      <div key={item} className="flex items-start gap-3 text-sm leading-6 text-slate-600">
                         <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#8d6241]" />
-                        <span>{bullet}</span>
+                        <span>{item}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
                 <div className="flex flex-col rounded-[1.4rem] border border-white/80 bg-white/72 p-4 sm:rounded-[1.6rem] sm:p-5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8d6241]">Starting rate</p>
-                  <p className="mt-3 font-serif text-[1.7rem] font-semibold tracking-[-0.05em] text-[#2d3147] sm:text-[1.9rem]">{activeCard.rate}</p>
-                  <p className="mt-4 text-sm leading-6 text-slate-600">
-                    Open booking when you are ready, then add timing, visit notes, and household details in one calm flow.
-                  </p>
+                  <p className="text-xs font-semibold uppercase text-[#8d6241]">{activeCard.bestForLabel}</p>
+                  <p className="mt-3 text-sm leading-6 text-slate-600">{activeCard.bestFor}</p>
                   <div className="mt-6 sm:mt-auto sm:pt-6">
                     <PrimaryButton href={ctaHref} text={ctaText} className="w-full justify-center px-6 py-3 text-sm font-semibold" />
                   </div>

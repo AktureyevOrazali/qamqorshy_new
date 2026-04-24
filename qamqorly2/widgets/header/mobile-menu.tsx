@@ -6,6 +6,8 @@ import { X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 
+import Brand from './brand'
+
 type MobileMenuProps = {
   session: any
   labels: {
@@ -18,6 +20,7 @@ type MobileMenuProps = {
     quality: string
     jobs: string
     dashboard: string
+    profile: string
     login: string
     register: string
     quote: string
@@ -68,11 +71,8 @@ export default function MobileMenu({ session, labels, langSwitcher, logoutButton
       <div className={`mobile-menu-panel ${open ? 'open' : ''}`}>
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between border-b border-[#e7dbcf]/50 px-5 py-4 sm:px-6 sm:py-5">
-            <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#d0a144] text-white">
-                <span className="font-serif text-lg font-bold italic">Q</span>
-              </div>
-              <span className="font-serif text-lg font-semibold text-[#2d3147]">Qamqorshy</span>
+            <Link href="/" onClick={() => setOpen(false)} className="group flex items-center gap-2">
+              <Brand compact />
             </Link>
             <button
               onClick={() => setOpen(false)}
@@ -100,6 +100,7 @@ export default function MobileMenu({ session, labels, langSwitcher, logoutButton
               <>
                 <div className="my-3 h-px bg-[#e7dbcf]/50" />
                 {navLink('/dashboard', labels.dashboard)}
+                {session?.role !== 'ADMIN' && navLink('/profile', labels.profile)}
                 {navLink('/messages', labels.messages)}
                 {navLink('/quality', labels.quality)}
               </>
@@ -111,11 +112,11 @@ export default function MobileMenu({ session, labels, langSwitcher, logoutButton
             {isAuthed ? (
               <div className="flex flex-wrap gap-2">
                 <Link
-                  href="/dashboard"
+                  href={session?.role === 'ADMIN' ? '/dashboard' : '/profile'}
                   onClick={() => setOpen(false)}
                   className="flex-1 rounded-full border border-[#8d6241] px-4 py-2.5 text-center text-xs font-bold text-[#8d6241] transition-colors duration-200 hover:bg-[#8d6241] hover:text-white"
                 >
-                  {labels.dashboard}
+                  {session?.role === 'ADMIN' ? labels.dashboard : labels.profile}
                 </Link>
                 {logoutButton}
               </div>

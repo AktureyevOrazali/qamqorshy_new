@@ -2,7 +2,7 @@
 import { requireUser } from '@/lib/auth'
 import { getDictionary, getLangFromCookies } from '@/lib/i18n'
 import ProfileForm from '@/components/profile/profile-form'
-import { getBackendUrl } from '@/lib/api'
+import { getBackendUrl, getMyVerificationDocuments } from '@/lib/api'
 import { cookies } from 'next/headers'
 
 export default async function ProfilePage() {
@@ -12,8 +12,10 @@ export default async function ProfilePage() {
 
   const store = await cookies()
   const token = store.get('qamqorshy_session')?.value
+  const verificationDocumentsPromise =
+    user.role === 'CAREGIVER' ? getMyVerificationDocuments(token || '') : Promise.resolve({ documents: [] })
 
-  const [profileRes, dashboardRes] = await Promise.all([
+  const [profileRes, dashboardRes, verificationDocsRes] = await Promise.all([
     fetch(getBackendUrl('/api/profile'), {
       headers: { Authorization: `Bearer ${token}` },
       cache: 'no-store',
@@ -22,6 +24,7 @@ export default async function ProfilePage() {
       headers: { Authorization: `Bearer ${token}` },
       cache: 'no-store',
     }),
+    verificationDocumentsPromise,
   ])
 
   if (!profileRes.ok || !dashboardRes.ok) {
@@ -30,6 +33,7 @@ export default async function ProfilePage() {
 
   const fullUser = await profileRes.json()
   const { bookings } = await dashboardRes.json()
+  const verificationDocuments = verificationDocsRes.documents
 
   const tx = {
     ru: {
@@ -64,7 +68,7 @@ export default async function ProfilePage() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-8 md:px-10 md:py-10">
       <h1 className="font-serif text-3xl font-semibold text-[#2d3147] sm:text-4xl md:text-5xl">{tx.title}</h1>
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+      <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1.45fr)_minmax(320px,0.55fr)]">
         <ProfileForm
           lang={lang}
           role={fullUser.role}
@@ -79,21 +83,22 @@ export default async function ProfilePage() {
           verificationStatus={fullUser.caregiver?.verificationStatus || 'UNVERIFIED'}
           idCardUrl={fullUser.caregiver?.idCardUrl || ''}
           diplomaUrl={fullUser.caregiver?.diplomaUrl || ''}
+          verificationDocuments={verificationDocuments}
           dict={dict}
         />
 
         <div className="space-y-6">
-          <div className="rounded-2xl border border-[#e7dbcf] bg-white p-6 shadow-xl shadow-slate-100/50 h-fit sm:rounded-[2rem] sm:p-8">
+          <div className="h-fit rounded-lg border border-[#e7dbcf] bg-white p-5 shadow-sm md:p-6">
             <h2 className="font-serif text-xl font-semibold text-[#2d3147] mb-4 sm:text-2xl sm:mb-6">{tx.prevServices}</h2>
             <div className="space-y-3">
               {bookings.length === 0 && (
-                <div className="text-center py-10 border-2 border-dashed border-slate-50 rounded-2xl sm:py-12">
+                <div className="rounded-lg border border-dashed border-slate-200 py-10 text-center sm:py-12">
                   <span className="text-3xl grayscale opacity-30 block mb-2">📋</span>
                   <p className="text-sm text-slate-400 font-light italic">{tx.noServices}</p>
                 </div>
               )}
               {bookings.map((booking: any) => (
-                <article key={booking.id} className="group rounded-xl border border-slate-50 bg-[#faf9f6]/30 p-4 transition-all hover:bg-white hover:border-[#e7dbcf] hover:shadow-md sm:rounded-[1.5rem] sm:p-5">
+                <article key={booking.id} className="group rounded-lg border border-slate-200 bg-[#faf9f6]/30 p-4 transition-all hover:border-[#e7dbcf] hover:bg-white hover:shadow-sm">
                   <div className="flex justify-between items-start mb-2 sm:mb-3">
                     <span className="rounded-full bg-white px-3 py-1 text-[10px] font-black uppercase tracking-widest text-[#8d6241] border border-[#8d6241]/10 shadow-sm">
                       {booking.serviceType}
