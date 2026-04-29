@@ -69,7 +69,7 @@ export default function MobileMenu({ session, labels, langSwitcher, logoutButton
       <div className={`mobile-menu-overlay ${open ? 'open' : ''}`} onClick={() => setOpen(false)} />
 
       <div className={`mobile-menu-panel ${open ? 'open' : ''}`}>
-        <div className="flex h-full flex-col">
+        <div className="flex min-h-0 flex-1 flex-col">
           <div className="flex items-center justify-between border-b border-[#e7dbcf]/50 px-5 py-4 sm:px-6 sm:py-5">
             <Link href="/" onClick={() => setOpen(false)} className="group flex items-center gap-2">
               <Brand compact />
@@ -83,7 +83,7 @@ export default function MobileMenu({ session, labels, langSwitcher, logoutButton
             </button>
           </div>
 
-          <nav className="flex-1 space-y-1 overflow-y-auto px-4 py-4">
+          <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto px-4 py-4">
             {navLink('/', labels.home)}
 
             {!isCaregiver && (
@@ -107,7 +107,7 @@ export default function MobileMenu({ session, labels, langSwitcher, logoutButton
             )}
           </nav>
 
-          <div className="space-y-3 border-t border-[#e7dbcf]/50 px-5 py-4 sm:px-6 sm:py-5">
+          <div className="shrink-0 space-y-3 border-t border-[#e7dbcf]/50 px-5 py-4 sm:px-6 sm:py-5">
             <div className="flex items-center gap-3">{langSwitcher}</div>
             {isAuthed ? (
               <div className="flex flex-wrap gap-2">
