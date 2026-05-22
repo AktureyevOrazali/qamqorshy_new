@@ -2,12 +2,14 @@
 
 import { AlertCircle, Eye, EyeOff } from 'lucide-react'
 import { useState } from 'react'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useSearchParams } from 'next/navigation'
 
 export default function LoginForm() {
-  const router = useRouter()
   const searchParams = useSearchParams()
-  const nextUrl = searchParams.get('next') || '/dashboard'
+  const requestedNextUrl = searchParams.get('next') || '/dashboard'
+  const nextUrl = requestedNextUrl.startsWith('/') && !requestedNextUrl.startsWith('//')
+    ? requestedNextUrl
+    : '/dashboard'
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -31,8 +33,7 @@ export default function LoginForm() {
       setError(data.detail || data.error || 'Login failed')
       return
     }
-    router.push(nextUrl)
-    router.refresh()
+    window.location.assign(nextUrl)
   }
 
   return (

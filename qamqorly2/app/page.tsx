@@ -13,6 +13,7 @@ import {
   Stethoscope,
 } from 'lucide-react'
 
+import LandingReveal from '@/components/home/landing-reveal'
 import ServicesShowcase from '@/components/home/services-showcase'
 import { getCurrentUser } from '@/lib/auth'
 import { getDictionary, getLangFromCookies, type Lang } from '@/lib/i18n'
@@ -362,8 +363,9 @@ export default async function Page() {
 
   return (
     <div className="pb-8 text-[#2d3147] md:pb-12">
+      <LandingReveal />
       <div className="mx-auto flex max-w-[1240px] flex-col px-4 sm:px-6 md:px-8">
-        <section data-snap="page" className={sectionClass}>
+        <section data-reveal className={sectionClass}>
           <div className={shellClass}>
             <div className="relative mx-auto flex max-w-5xl flex-col items-center text-center">
               <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#dccab8] bg-white/88 px-3 py-1.5 text-[11px] font-semibold uppercase text-[#8d6241]">
@@ -422,7 +424,7 @@ export default async function Page() {
           </div>
         </section>
 
-        <section id="services" data-snap="page" className={sectionClass}>
+        <section id="services" data-reveal className={sectionClass}>
           <div className={shellClass}>
             <ServicesShowcase
               eyebrow={copy.servicesEyebrow}
@@ -438,7 +440,7 @@ export default async function Page() {
         </section>
 
         {!isCaregiver && (
-          <section id="pricing" data-snap="page" className={sectionClass}>
+          <section id="pricing" data-reveal className={sectionClass}>
             <div className={shellClass}>
               <div className="flex h-full flex-col">
                 <div className="grid gap-4 border-b border-[#ecdfd2] pb-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(280px,0.5fr)] lg:items-end">
@@ -489,7 +491,7 @@ export default async function Page() {
           </section>
         )}
 
-        <section id="how-it-works" data-snap="page" className={sectionClass}>
+        <section id="how-it-works" data-reveal className={sectionClass}>
           <div className={shellClass}>
             <div className="flex h-full flex-col">
               <div className="max-w-3xl border-b border-[#ecdfd2] pb-6">
@@ -529,7 +531,7 @@ export default async function Page() {
           </div>
         </section>
 
-        <section id="contacts" data-snap="page" className={sectionClass}>
+        <section id="contacts" data-reveal className={sectionClass}>
           <div className={shellClass}>
             <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,0.55fr)]">
               <div className="flex flex-col">

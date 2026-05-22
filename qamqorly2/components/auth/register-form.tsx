@@ -2,7 +2,6 @@
 
 import { Check, Eye, EyeOff } from 'lucide-react'
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
 
 type Role = 'CLIENT' | 'CAREGIVER'
 type CareCategory = 'CHILD' | 'PET' | 'ELDER'
@@ -14,7 +13,6 @@ const caregiverCategories: Array<{ id: CareCategory; label: string; description:
 ]
 
 export default function RegisterForm() {
-  const router = useRouter()
   const [fullName, setFullName] = useState('')
   const [phone, setPhone] = useState('')
   const [email, setEmail] = useState('')
@@ -80,8 +78,7 @@ export default function RegisterForm() {
       setError(data.detail || data.error || 'Registration failed')
       return
     }
-    router.push('/')
-    router.refresh()
+    window.location.assign('/')
   }
 
   return (

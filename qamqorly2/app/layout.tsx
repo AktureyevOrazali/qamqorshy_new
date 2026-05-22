@@ -2,6 +2,8 @@ import Header from '@/widgets/header/header'
 import { getLangFromCookies } from '@/lib/i18n'
 import './globals.css'
 
+export const dynamic = 'force-dynamic'
+
 export default async function RootLayout({
   children,
 }: Readonly<{

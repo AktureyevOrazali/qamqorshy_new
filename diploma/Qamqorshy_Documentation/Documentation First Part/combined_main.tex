@@ -1,15 +1,7 @@
-\documentclass[12pt,a4paper]{extreport}
-\usepackage{iftex}
-\ifPDFTeX
-    \usepackage[T2A]{fontenc}
-    \usepackage[utf8]{inputenc}
-    \usepackage{newtxtext}
-    \usepackage{newtxmath}
-\else
-    \usepackage{fontspec}
-    \setmainfont{Times New Roman}
-\fi
-\usepackage[english,russian]{babel}
+\documentclass[a4paper,14pt]{extreport}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian,english]{babel}
 \usepackage{csquotes}
 \usepackage{xcolor}
 \usepackage{amsmath}
@@ -32,19 +24,9 @@
 
 \definecolor{darkblue}{rgb}{0.0, 0.0, 0.55}
 \definecolor{darkgraytext}{gray}{0.3}
-\renewcommand{\baselinestretch}{1.2}
-\setlength{\parindent}{1.25cm}
-\setlength{\parskip}{0.4em}
 \usepackage[left=30mm, right=10mm, top=20mm, bottom=20mm]{geometry}
 \graphicspath{{chapter1/}{chapter2/}{chapter3/}{figures/}{./}}
 \newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
-
-\hypersetup{
-    colorlinks=true,
-    linkcolor=black,
-    urlcolor=blue,
-    citecolor=black,
-}
 
 \def\myauthor{}
 \def\mycoach{}
@@ -61,33 +43,34 @@
 \large
 
 \vspace{1cm}
-\begin{figure}[h]
-    \centering
-    \includegraphics[scale=0.1]{logo_sdu.png}
-\end{figure}
+\includegraphics[scale=0.1]{logo_sdu.png}
      SDU University
      
-Faculty of Engineering and Natural  Sciences
+School of Information Technologies and Applied Mathematics
 
 
 \vspace{6cm}
 \textbf {\LARGE DIPLOMA PROJECT}
 \title{
 \textbf{SDU University}\\
-Faculty of Engineering and Natural Science\\
+School of Information Technologies and Applied Mathematics\\
 \vspace{2cm}
 \textbf{\LARGE DIPLOMA PROJECT}\\
-Development and Implementation of the Qamqorshy Web Platform for Caregiver and Pet Care Service Management
+Development of an application for solving the problems of urgency, safety, and organization of short-term and hourly care for pets, children, elderly people, and people with disabilities
 }
 
 
 \vspace{0.2cm}
 \large
-Development and Implementation of the Qamqorshy Web Platform for Caregiver and Pet Care Service Management
+Development of an application for solving the problems of urgency, safety, and organization of short-term and hourly care for pets, children, elderly people, and people with disabilities
 
 \bigskip
 
-{Daniyar Yessenbek, Galiyev Gani, Abzalbek Mukhamedali, Aktrueyev Orazali, Zharylkassynov Galymbek\\
+{Gani Galiyev\\
+Orazali Aktureyev\\
+Daniyar Yessenbek\\
+Mukhamedali Abzalbek \\
+Galymbek Zharylkassynov \\
 6B06101 - ``Information Systems''}
 
 
@@ -104,22 +87,19 @@ Kaskelen, 2026
 \large
 
 \vspace{1cm}
-\begin{figure}[h]
-    \centering
-    \includegraphics[scale=0.1]{logo_sdu.png}
-\end{figure}
+\includegraphics[scale=0.1]{logo_sdu.png}
      SDU University
      
-Faculty of Engineering and Natural  Sciences
+School of Information Technologies and Applied Mathematics
 
 \vspace{2cm}
 \begin{flushright}
-Dean of Faculty\\
+Dean of School\\
 Assistant Professor,\\
 Ph.D. Ramis Akhmedov\\
 \vspace{0.3cm}
 \rule{8cm}{0.4pt}\\
-\hspace{0.2cm} «\rule{1cm}{0.1pt}»\rule{4.5cm}{0.4pt} 2025y.
+\hspace{0.2cm} «\rule{1cm}{0.1pt}»\rule{4.5cm}{0.4pt} 2026y.
 \end{flushright}
 
 \vspace{2cm}
@@ -129,41 +109,45 @@ Ph.D. Ramis Akhmedov\\
 
 \vspace{1cm}
 \large
-Development and Implementation of the Qamqorshy Web Platform for Caregiver and Pet Care Service Management
-\vspace{1cm}
+Development of an application for solving the problems of urgency, safety, and organization of short-term and hourly care for pets, children, elderly people, and people with disabilities
 
 6B06101 - “Information Systems”
 
 \begin{flushright}
-\begin{tabular}{ll}
-\textbf{Supervisor:} & Darkhan K. \\[0.2cm]
-\textbf{Co-supervisor:} & Darkhan K. \\[0.2cm]
-\textbf{Students:} & Daniyar Y., Galiyev G., Mukhamedali A., \\ 
-& Orazali A., Zharlykasynov G. \\
-\end{tabular}
+\begin{tabular}{l l}
+\textbf{Supervisor:} &\hspace{2cm} Meraliyev M. \\
+\textbf{Co-supervisor:}&\hspace{2cm} Kuanyshbay D. \\
+\textbf{Students:} &\hspace{2cm} Galiyev G. \\
+&\hspace{2cm} Aktureyev O. \\
+&\hspace{2cm} Yessenbek D. \\
+&\hspace{2cm} Abzalbek M. \\
+&\hspace{2cm} Zharylkassynov G.
+\end{tabular}\\
 \end{flushright}
-\vspace{1cm}
+% \vspace{1cm}
 
 
 
 
 \vfill
-Kaskelen, 2025
+Kaskelen, 2026
 \end{center}
 \end{center}
 
 \newpage
 \pagestyle{plain}
 
+{\selectlanguage{english}
 \begin{center}
     \Large
     \textbf{Abstract}
 \end{center}
  Qamqorshy project is designed as a web platform for a scholarly
  solution for finding caregivers for the senior citizens, children, and pets.
-Qamqorshy allows users to customize their caretaker selection, eventually improving the user experience. Essential elements, like, detailed filtering during booking, real time messaging, and a simple design have been executed. The framework offers  Kazakhstan residents a convenient and intuitive interface for booking nurses, where caregivers are also tested to verify their qualifications, increasing customer trust. This object intents to develop and improve a web service for hiring caregivers for relatives and pets, solving this elaborated problem, and building trust between the client and the provider.
+Qamqorshy allows users to customize their caretaker selection, eventually improving the user experience. Essential elements, such as detailed filtering during booking, real time messaging, and a simple design have been executed. The framework offers  Kazakhstan residents a convenient and intuitive interface for booking nurses, where caregivers are also tested to verify their qualifications, increasing customer trust. This object intends to develop and improve a web service for hiring caregivers for relatives and pets, solving this elaborated problem, and building trust between the client and the provider.
 
 \textbf{Keywords:} Qamqorshy project, senior citizens, children, pets, caregivers, nanny services, web platform, Kazakhstan, caregiver matching, filtering system, real-time messaging, user experience, trust, qualification verification, booking system, digital service
+}
 
 \newpage
 \pagestyle{plain}
@@ -188,7 +172,7 @@ Qamqorshy пайдаланушыларға күтім жасаушыларды �
     \textbf{Аннотация}
 \end{center}
 Проект Qamqorshy - рассматривается как веб платформа для комплексного решения по поиску услуг нянь для пожилых людей, детей и домашних животных. 
-Qamqorshy позволяет пользователям настраивать подбор опекунов для себя, что в конечном итоге улучшает пользовательский опыт. Были реализованы такие функции как детальный фильтр под себя во время заказа, омбен сообщениями в реальном времени, простой дизайн. Платформа предлагает жителям Казахстана удобный и понятный интерфейс для заказа нянь, где воспитатели также тестируются для проверки своей квалификации, чтобы повысить доверие клиентов. Этот проект направлен на развитие и улучшение веб-сервиса для найма опекунов для своих родственников и домашних животных, что решает эту сложную проблему, а также дает доверие между клиентом и исполнителем.
+Qamqorshy позволяет пользователям настраивать подбор опекунов для себя, что в конечном итоге улучшает пользовательский опыт. Были реализованы такие функции как детальный фильтр под себя во время заказа, обмен сообщениями в реальном времени, простой дизайн. Платформа предлагает жителям Казахстана удобный и понятный интерфейс для заказа нянь, где воспитатели также тестируются для проверки своей квалификации, чтобы повысить доверие клиентов. Этот проект направлен на развитие и улучшение веб-сервиса для найма опекунов для своих родственников и домашних животных, что решает эту сложную проблему, а также дает доверие между клиентом и исполнителем.
 
 
 \textbf{Keywords:} Qamqorshy, дети, пожилые люди, домашние животные, услуги нянь, опекуны, веб-платформа, Казахстан, обмен сообщениями в реальном времени, система фильтрации, пользовательский опыт, доверие, проверка квалификации.
@@ -204,7 +188,7 @@ There comes a time when we lack time for our loved ones, pets and the need to fi
 
 For that reason, an optimal solution will resolve this virtual and complicated issue, which also allows for confident decision-making.
 
-We want to provide good customer service and a sense of reliability since it is our one of the top priorities, and we've implemented a number of key features to achieve this. We highlight the feature that permits to users to view caregiver reviews before placing an order. This assists them to make thoughtful and intentional decisions. Our web-service also verifies the qualifications of the caregiver before placing an order. These reviews are very crucial for earning trust and lowering risks in the successful satisfaction of customer orders. Qamqorshy also supply a support channel through which clients can contact us in the event of unforeseen circumstances during the provision of services.
+We want to provide good customer service and a sense of reliability since it is our one of the top priorities, and we've implemented a number of key features to achieve this. We highlight the feature that permits to users to view caregiver reviews before placing an order. This assists them to make thoughtful and intentional decisions. Our web-service also verifies the qualifications of the caregiver before placing an order. These reviews are very crucial for earning trust and lowering risks in the successful satisfaction of customer orders. Qamqorshy also supplies a support channel through which clients can contact us in the event of unforeseen circumstances during the provision of services.
 
 Qamqorshy gives efficient and reliable caregiver selection management with a built-in quality screening function, as well as the ability to independently create an order covering all the convenient options for the consumer.
 
@@ -243,6 +227,27 @@ Here are the key advantages of the Qamqorshy web service:
 \section{Analysis of Previous Work}
  
 The WHO estimates that by 2030, one in six people on the planet will be over 60 \cite{who2022}. This suggests that the market for caregivers will grow and demand will increase. Children and pets also need someone to look after them. According to Grand View Research, the global childcare sector alone is valued at \$450 billion and continues to grow \cite{grandview2023}. This suggests that working parents are on the rise, while grandparents who can provide childcare are becoming increasingly unavailable, as this practice is already outdated in many places.
+
+Finally, the gig economy as a whole tends to evolve toward a market 
+model. In recent years, platforms such as Uber and TaskRabbit have 
+shown that it is possible to rapidly develop an on-demand service 
+marketplace by emphasizing convenience and trust. Nevertheless, a 
+caregiving service cannot be approached with the same mindset as 
+ride-sharing or food delivery. The implications are too significant, 
+the relationships are too personal, and the consequences of a poor 
+fit are too severe for it to suffice to adapt an existing platform 
+for use in this sector~\cite{dillahunt2015}.
+
+Currently, the caregiving sector in Kazakhstan and the rest of the 
+CIS nations is highly informal. Families tend to source caregivers 
+via word-of-mouth or social media recommendations without any vetting 
+process whatsoever, no written contract to protect either party in 
+the event something goes wrong, and few resources available in case 
+a dispute arises. With technology, it becomes possible to bring order 
+to this market and establish a new standard, akin to what Airbnb did 
+for accommodation and what Lyft did for transportation. To date, 
+there is no comparable platform in the CIS caregiving 
+sector~\cite{zervas2017}.
  
 Of course, services that meet this need already exist. So why aren't they solving the problem? The answer is simple: these services only address one need. One is for the elderly, another is for dog walking, and a third is for children. Many don't even operate in the CIS. If someone needed two types of services simultaneously-dog walking and childcare-they would have to register on separate websites or apps, undergo verification twice, and maintain multiple chats simultaneously.
  
@@ -254,8 +259,6 @@ Here is a comparison of both global and more specialized competitors already in 
  
 \begin{table}[H]
 \centering
-\caption{Competitive analysis of existing caregiving platforms}
-\label{tab:competitors}
 \small
 \begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{2.3cm} Y Y Y}
 \toprule
@@ -269,7 +272,20 @@ TaskRabbit & Various household tasks & Flexible schedule & Not specialized in ca
 \bottomrule
 \end{tabularx}
 \normalsize
+\caption{Competitive analysis of existing caregiving platforms}
+\label{tab:competitors}
 \end{table}
+
+Aside from pricing strategies and fragmented services, there is a 
+systemic issue why international platform providers have struggled 
+in CIS markets: localization extends past language translation. 
+Expectations of trust, communication standards, and payment methods 
+vary wildly across markets. A Kazakhstani individual searching for 
+a caregiver for his or her aged parent expects to communicate in 
+Kazakh or Russian in a manner consistent with local trust norms and 
+to interact with a local platform. None of the platforms listed above 
+offer this experience to Kazakhstani users, making them ideal 
+candidates for local platforms that do meet their demands.
  
 All options have similar drawbacks: they only offer one service, and Care.com is the most suitable. However, this is an American platform with American prices, which are not suited to the realities of Kazakhstan. We also looked at local platforms; ours have the same drawbacks: only one service. Those that offer all services are similar to OLX.kz-no verification by specialists, no user-friendly interface, no flexibility.
  
@@ -283,10 +299,20 @@ Whichever service you choose has at least one of these drawbacks:
 \end{itemize}
  
 \section{Target Audience}
- 
+
 The target audience is families with children where both parents work. Also, men and women with elderly parents, and pet owners.
- 
+
 Anyone with a document guaranteeing their professionalism can be a provider. This activity can be used as a primary source of income or as a side hustle.
+
+To successfully design the platform, a detailed segmentation of the target audience was conducted based on socio-demographic characteristics and behavioral patterns.
+
+According to the Bureau of National Statistics of the Republic of Kazakhstan, the female employment rate in Kazakhstan exceeds 60\% \cite{bnstat2023}, creating a strong demand for daycare services. Working parents are highly busy and time-pressured, so speed and ease of ordering are a priority for them.
+
+Adult children of elderly parents-typically aged 30-50-are forced to combine professional responsibilities with caring for relatives. Research shows that this double burden negatively impacts the psychological well-being and productivity of this group \cite{colombo2017}. Transparency is particularly important for them: the ability to track the progress of the service and receive confirmation that their loved one is safe.
+
+Pet owners in urban Kazakhstan represent a rapidly growing segment. Unlike the two previous groups, this audience is on average younger (25-40 years old), more tech-savvy, and adapts more quickly to new digital services \cite{statista2023}.
+
+On the supply side, two groups can also be distinguished. The first are professionals: medical workers, teachers, and veterinary assistants, for whom caregiving is their primary profession and who are interested in legitimizing their work through a verified profile. The second group views caregiving as a supplementary income: students in relevant fields, housewives with caregiving experience, and retired medical workers. Research into the gig economy confirms that flexible hours and self-setting prices are key motivators for this category of workers \cite{spreitzer2017}.
  
 \section{Data and Discussion}
  
@@ -295,6 +321,17 @@ When it comes to caring for loved ones and pets, trust in the caregivers is key.
 At Qamqorshy, we've implemented all three: provider verification, reviews and honest feedback, and an on-platform chat where clients can directly communicate with providers and request photos or videos.
  
 Also, the need for a caregiver is difficult to predict and book in advance. Zervas and colleagues studied demand dynamics in the gig economy and found that the need for urgent orders on service platforms is increasing \cite{zervas2017}. This can be explained by platforms like Uber and Airbnb, which have taught us to get what we need very quickly. At Qamqorshy, you can quickly find the right specialist using a search or list and arrange a service in just a couple of minutes within the platform.
+
+Research in platform economics has identified a number of 
+characteristics that lead to greater platform adoption rates. One 
+of these characteristics relates to the review and reputation 
+systems: platforms that display a significant amount of verified 
+reviews tend to convert visitors at much higher rates than platforms 
+displaying little to no feedback~\cite{einav2016}. This finding 
+guided our decision to include a robust rating and review system, 
+requiring reviews to be tied to completed bookings and preventing 
+double submissions-thus ensuring only real-life experiences 
+would influence ratings.
 \chapter{Design and Methodology}\label{ch:design-methodology}
 
 \section{Development Process}
@@ -327,6 +364,11 @@ That was precisely what Qamqorshy project aimed for and that's why it concentrat
 marketplaces listings are insufficiently reliable and too scattered. Finally, any new platform for
 this category of services should pay much attention to trust and solve the related problems via
 careful verification, transparency, booking, and communication management.
+
+% BEGIN ADDED BY CODEX: figure reference
+The public entry point of the Qamqorshy platform is shown in Figure~\ref{fig:qamqorshy-landing-page}.
+% END ADDED BY CODEX: figure reference
+
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.95\textwidth]{landing_no_login.jpg}
@@ -365,6 +407,10 @@ Qamqorshy employs a client-server architecture in which there is an explicit del
 
 The front end renders pages, performs navigation, manages user actions, and integrates with the APIs. The back end is in charge of authentication, access control, business logic, and the management of the database. The database stores all the persistable entities including users, caregiver profiles, reservations, message threads, reviews, and quality improvements. These responsibilities simplified the design of the project as well as debugging.
 
+% BEGIN ADDED BY CODEX: figure reference
+The main client-server structure and communication flow are illustrated in Figure~\ref{fig:qamqorshy-architecture}.
+% END ADDED BY CODEX: figure reference
+
 \begin{figure}[H]
 \centering
 \resizebox{\textwidth}{!}{
@@ -395,8 +441,6 @@ The chosen technologies were a compromise between development speed, clarity of 
 
 \begin{table}[H]
 \centering
-\caption{Technology stack of the Qamqorshy platform}
-\label{tab:stack}
 \small
 \begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{2.5cm} >{\RaggedRight\arraybackslash}p{2.7cm} Y}
 \toprule
@@ -417,6 +461,8 @@ Version control & Git & Collaborative source code management. \\
 \bottomrule
 \end{tabularx}
 \normalsize
+\caption{Technology stack of the Qamqorshy platform}
+\label{tab:stack}
 \end{table}
 
 The stack proved ideal for use by the student team in their software development project due to its provision of up-to-date developer tools without adding any unnecessary complexity. For instance, FastAPI automatically validated the incoming request data, which helped save time and cut down the number of errors. In contrast, Next.js offered a neat page structure and easy routing to the front-end code.
@@ -429,9 +475,13 @@ The frontend project holds application pages, reusable UI components, widgets, a
 
 The backend project is structured around API route modules, database models, schemas, and system configuration. The routes layer is built using separate modules that correspond to areas like authentication, users, profiles, caregivers, booking, messages, reviews, language choice, quality update, admin stats, and document verification. Such approach made the code more readable since each route module was related only to one domain area rather than contained unrelated logic in a single
 
+% BEGIN ADDED BY CODEX: figure reference
+The simplified organization of the frontend and backend codebase is presented in Figure~\ref{fig:qamqorshy-structure}.
+% END ADDED BY CODEX: figure reference
+
 \begin{figure}[H]
 \centering
-\resizebox{0.92\textwidth}{!}{
+\resizebox{0.62\textwidth}{!}{
 \begin{tikzpicture}[
     folder/.style={rectangle, draw=black!60, rounded corners=3pt, fill=orange!7, minimum width=4.2cm, minimum height=1cm, align=center, font=\small},
     arr/.style={-{Stealth[length=2.5mm]}, thick}
@@ -461,6 +511,10 @@ There are three major system roles for the platform to operate. Each role comes 
     \item \textbf{Caregiver} becomes registered as a specialist, sets up service categories and hourly rate, submits necessary verification documents, accepts or negotiates bookings, communicates with assigned clients, and writes quality updates on non-completed assigned bookings.
     \item \textbf{Administrator} analyzes statistics of the platform, reviews verification documents submitted by caregivers, and also modifies the caregiver’s verification status via the administrator channel.
 \end{itemize}
+
+% BEGIN ADDED BY CODEX: figure reference
+The relationship between these roles and their main use cases is summarized in Figure~\ref{fig:qamqorshy-usecases}.
+% END ADDED BY CODEX: figure reference
 
 \begin{figure}[H]
 \centering
@@ -514,7 +568,11 @@ For clients, there is \texttt{client\_profiles} table that stores information un
 The \texttt{bookings} table becomes the working heart of the app. Here there is information about linking client and caregiver, care type chosen, scheduling, note, tasks and checklist, agreed cost, current status of the care session,
 timestamps, and other data. All other tables are directly dependent on the booking. Messages are related to booking, review is created for completed booking, quality update is added to booked sessions, and ignored booking table will contain caregiver's refusal to take an open request. This structure reflects the workflow of the application correctly.
 
-For the improved verification workflow, we have created a new \texttt{verification\_documents} table. Each entry here will be related to one caregiver profile and will include information about document type, path to file, original filename, MIME type, review result, administrator comment, review timestamps, and reviewing adminstrator. The caregiver profile still contains old-style fields \texttt{idCardUrl} and \texttt{diplomaUrl} but in our current implementation we are using verification document records only.
+For the improved verification workflow, we have created a new \texttt{verification\_\allowbreak{}documents} table. Each entry here will be related to one caregiver profile and will include information about document type, path to file, original filename, MIME type, review result, administrator comment, review timestamps, and reviewing adminstrator. The caregiver profile still contains old-style fields \texttt{idCardUrl} and \texttt{diplomaUrl} but in our current implementation we are using verification document records only.
+
+% BEGIN ADDED BY CODEX: figure reference
+The resulting database structure and the main relationships between entities are shown in Figure~\ref{fig:qamqorshy-erd}.
+% END ADDED BY CODEX: figure reference
 
 \begin{figure}[H]
 \centering
@@ -561,6 +619,10 @@ If the booking becomes attached to the caregiver, messaging becomes available fo
 submit his/her review. Thus, a consistent life cycle was introduced to any service request.
 
 The verification process is designed to take place manually. Uploaded files are stored by the system and information about reviews is kept. At the same time, an administrator is supposed to go through uploaded files visually and record his/her decision on whether the document is approved or rejected. At the end, it is still possible to overrule the decision of the caregiver.
+
+% BEGIN ADDED BY CODEX: figure reference
+The full booking lifecycle, including negotiation and review, is illustrated in Figure~\ref{fig:qamqorshy-booking-workflow}.
+% END ADDED BY CODEX: figure reference
 
 \begin{figure}[H]
 \centering
@@ -614,8 +676,6 @@ It was therefore decided to select colors that would evoke feelings of calmness,
 
 \begin{table}[H]
 \centering
-\caption{Main colors used in the Qamqorshy interface}
-\label{tab:colors}
 \begin{tabular}{l l l}
 \toprule
 \textbf{Color name} & \textbf{Hex code} & \textbf{Typical use} \\
@@ -628,6 +688,8 @@ Light Linen & \texttt{\#f7f1ea} & Section backgrounds and soft contrast blocks \
 Border Sand & \texttt{\#e7dbcf} & Borders, separators, input outlines \\
 \bottomrule
 \end{tabular}
+\caption{Main colors used in the Qamqorshy interface}
+\label{tab:colors}
 \end{table}
 
 Typography and spacing contribute to the ease of reading. Large headlines and clear sections increase the scanability of the landing page. Rounding off corners, applying soft shadows, and using adequate white space soften the mechanical look of the platform. Each of these factors on its own might appear inconsequential, but they combine to increase comfort and lessen cognitive overload.
@@ -683,6 +745,10 @@ The platform allows creating user accounts with role distinction between clients
 
 \paragraph{2. Caregiver Profiles and Verification.}
 Caregivers can manage a profile including such information as biography, experience, hourly rate, and services offered. In addition, caregivers have a specific verification section where they can upload identity and qualification documents. Each document becomes a verification record separately. Administrators check all the records manually, confirm or decline, and optionally provide an explanation in the comment. The verification status of a caregiver depends on required reviewed documents, but the administrator module also provides for manual status change for administrative reasons.
+% BEGIN ADDED BY CODEX: figure reference
+The caregiver-side profile and verification interface is shown in Figure~\ref{fig:qamqorshy-caregiver-profile}.
+% END ADDED BY CODEX: figure reference
+
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.82\textwidth]{care_profile.jpg}
@@ -692,6 +758,10 @@ Caregivers can manage a profile including such information as biography, experie
 
 \paragraph{3. Caregiver Search and Detailed View.}
 The client is able to access a list of available caregivers. Furthermore, the client can view the caregiver’s details. In addition to basic information, such as caregiver's name and price, the backend retrieves additional data from the database, including number of completed jobs and reviews. This approach provides more context than just name and price for a caregiving platform.
+% BEGIN ADDED BY CODEX: figure reference
+The caregiver list used for browsing specialists is shown in Figure~\ref{fig:qamqorshy-caregiver-list}, while the detailed caregiver profile view is shown in Figure~\ref{fig:qamqorshy-caregiver-detail}.
+% END ADDED BY CODEX: figure reference
+
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{caregivers_list.jpg}
@@ -708,6 +778,10 @@ The client is able to access a list of available caregivers. Furthermore, the cl
 
 \paragraph{4. Booking Creation.}
 The client has an opportunity to book a certain service (child care, pet care, or senior support). Bookings include information about service type, date and time, duration, any notes, caregiver choice if needed, tasks to be done, checklists, place (address), and price. The backend automatically calculates price if the client did not provide one.
+% BEGIN ADDED BY CODEX: figure reference
+The booking creation flow is shown step by step in Figure~\ref{fig:qamqorshy-booking-step-service}, Figure~\ref{fig:qamqorshy-booking-step-caregiver}, and Figure~\ref{fig:qamqorshy-booking-step-details}.
+% END ADDED BY CODEX: figure reference
+
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.9\textwidth]{booking_service_steps.jpg}
@@ -735,6 +809,10 @@ of service negotiating instead of imposing a strict one-price-only approach.
 
 \paragraph{6. Available Booking Feed.}
 Caregivers will be able to see the available (non-assigned) bookings which they can handle. They will be able to search among them by services provided. In case a caregiver decides not to do any booking he can ignore it so that the booking won't bother him anymore. Administrators will be able to look at the available bookings feed for control purposes.
+% BEGIN ADDED BY CODEX: figure reference
+The open booking marketplace available to caregivers is presented in Figure~\ref{fig:qamqorshy-job-marketplace}.
+% END ADDED BY CODEX: figure reference
+
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{job_marketplace.jpg}
@@ -744,6 +822,10 @@ Caregivers will be able to see the available (non-assigned) bookings which they 
 
 \paragraph{7. Booking-Scoped Messaging.}
 Messaging here is limited to ongoing conversations related to specific bookings made by specific users. Such limitation was introduced to prevent spamming, assure privacy and make sure that messaging relates to some kind of service activity. The message module includes the possibility to upload images and validates the file type and size; the backend includes a user list of users participating in ongoing conversations related to the bookings.
+% BEGIN ADDED BY CODEX: figure reference
+The booking-scoped chat interface is shown in Figure~\ref{fig:qamqorshy-chat}.
+% END ADDED BY CODEX: figure reference
+
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{chat.jpg}
@@ -753,6 +835,10 @@ Messaging here is limited to ongoing conversations related to specific bookings 
 
 \paragraph{8. Quality Updates During Service.}
 Caregivers will be able to publish quality updates regarding bookings assigned to them as long as those bookings haven't been finished yet. Those updates will be textual and include information presented in a checklist form. Such functionality allows for establishing some trust and transparency between a client and caregiver – it can be useful if a client wishes to get reassurance that his request goes well.
+% BEGIN ADDED BY CODEX: figure reference
+The caregiver quality update screen is presented in Figure~\ref{fig:qamqorshy-quality-updates}.
+% END ADDED BY CODEX: figure reference
+
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.92\textwidth]{quality_control_fromCaregiverSide.jpg}
@@ -765,6 +851,10 @@ Once the booking reaches the completed stage, the client will be able to leave a
 
 \paragraph{10. Role-Based Dashboards.}
 The dashboard changes according to the current role being used. It will show booking data as well as message and review counts. Clients will see their own booking requests only, caregivers will see bookings assigned to them, and administrators will see all bookings in the system. Thus every user gets a brief overview without needing to go to many different pages.
+% BEGIN ADDED BY CODEX: figure reference
+The administrator dashboard view is shown in Figure~\ref{fig:qamqorshy-admin-dashboard}.
+% END ADDED BY CODEX: figure reference
+
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{admin_dashboard.jpg}
@@ -774,6 +864,10 @@ The dashboard changes according to the current role being used. It will show boo
 
 \paragraph{11. Administrator Panel.}
 The administrator panel will show the number of users in the system, number of bookings and number of reviews left. There will also be a section for looking at uploaded caregiver's verification documents, adding reviewer's comment and changing the status of document to approved/rejected. Administrators will also be able to update a caregiver's overall verification status using the special administrative channel.
+% BEGIN ADDED BY CODEX: figure reference
+The administrator verification queue is presented in Figure~\ref{fig:qamqorshy-admin-verification}.
+% END ADDED BY CODEX: figure reference
+
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{admin_verification.jpg}
@@ -807,95 +901,478 @@ The chapter has provided an overview of the Qamqorshy platform's design and meth
 
 This chapter explained the Agile development approach, the chosen architecture, the technology stack used, the project structure, the database structure, the workflow of the project, the visual design, and the key functional modules incorporated into the platform. This is how a platform was created that has role-based access control, structured booking, negotiations, communications, verifications, reviews, and multiple language options in one integrated solution.
 
-\chapter{Results and Discussion }\label{ch:C}
-\section{Results }
-Monkey is a beast that can jump. See Appendix \ref{app:B}.
+\chapter{Results and Discussion}\label{ch:C}
+
+% ===== BEGIN ADDED BY CODEX: Chapter 4 full replacement =====
+\section{Results}
+
+While working on our project, we developed the Qamqorshy platform, designed for people with disabilities in need of social, physical, and medical support. The platform's main goal is to provide systems for finding reliable care for the elderly, children, and pets, finding a reliable caregiver. The platform's main goal is to create a system for finding reliable care for the elderly, children, and pets, creating and searching for orders, providing care progress reports, reviews and ratings, and verifying specialists through documents.
+
+As a result, a functional application was implemented, incorporating the basic user interaction features within the system. First and foremost, a user-friendly interface was developed, ensuring simple and intuitive navigation within the application. The interface allows users to quickly find the information they need, view available assistance requests, and interact with other platform participants.
+
+A mechanism for opening and processing service requests was added to the system. Users can create requests and negotiate pricing between the client and the service provider. Other users can also view requests and decide whether to process them. As a result, the platform acts as an intermediary, connecting people needing support with those providing it.
+
+Furthermore, a back-end system was added that processes user data, stores application data, and manages user interactions. This architecture ensures stable application operation and enables efficient data management within the system.
+
+The platform was developed using modern technologies that simplified and improved page support. The client-side rendering is implemented using the NextJS framework, allowing for an interactive and fast user interface. For styling, the TailwindCSS styling framework, built into NextJS, provides flexibility for creating responsive designs and modern custom components. GSAP is also used for animation.
+
+For the server side of the application, we used Python FastAPI, which allows us to efficiently create high-performance API services. The server architecture includes modules for processing API requests, implementing the business logic of the application, and interacting with the database. The SQLAlchemy ORM library is used to interact with databases, and Alembic is used to manage database migrations.
+
+\subsection{Overview of Survey Results}
+
+We provided access to all users to identify weak points where improvements could be made and the part of the platform that needs major improvements, as well as, on the contrary, our best qualities and advantages of the application.
+
+The survey covered various aspects of use, human factors, and users of different ages. Users included children, adults, and the elderly. The study showed that the majority of users were between 40 and 60 years old.
+
+Research has also shown that 40.7\% of users use the platform to find caregivers for the elders, 29.6\% to find pet care services, 51.9\% to manage and coordinate care booking services, and 37\% of users are parents who organize care services for their children, including babysitting and daily assistance.
+
+% BEGIN ADDED BY CODEX: figure reference
+The visual summary of the survey results is presented in Figure~\ref{fig:placeholder}.
+% END ADDED BY CODEX: figure reference
+
+\begin{figure}[H]
+\centering
+% ADDED BY CODEX: survey image placeholder aligned with the original main.tex style.
+\includegraphics[width=1\linewidth]{image.jpg}
+\caption{Survey results}
+\label{fig:placeholder}
+\end{figure}
+
+Overall, the survey results show that students find the platform useful, but there are significant challenges that need to be addressed. The following sections present detailed results, with a breakdown of the percentages of responses, discussing how Qamqorshy's features address common challenges in finding care and maintaining health, and offering recommendations for improving the platform.
+
 \section{Discussion}
-\section{C three}
+
+\subsection{Implementation Problems}
+
+The Qamqorshy project provides high accessibility to people with disabilities in a website format. When implementing the project, a mobile version of the website or a free mobile application will be necessary to reach a wider audience.
+
+The current version of the Qamqorshy project is a prototype for future implementation. Future implementation will require a personal data verification system and integration with government databases for monitoring in public and private social institutions. Integration with government databases will give the project more correct operation and trust and loyalty from users.
+
+\subsection{Analysis of Architectural Solutions and Technological Choices}
+
+During the development of the Qamqorshy project, it was decided that the Next.js framework would be the most suitable option for the frontend part of the project, since it was important to provide speed and responsiveness when performing certain tasks. The Next.js architecture proved to be effective when optimizing page rendering for users with outdated devices and poor Internet access. Additionally, Tailwind CSS allowed the team to abandon heavy UI libraries while maintaining a clean and responsive interface. Both Next.js and Tailwind CSS were key choices for achieving the accessibility factor in the project.
+
+For the backend part, the choice fell on FastAPI after long discussions about asynchronous request processing. FastAPI provides high scalability and clean API definitions, making it well suited for a platform that handles concurrent booking, messaging, and verification workflows.
+
+\subsection{Critical Evaluation of Constraints}
+
+Each project is not complete without recognizing its shortcomings and weaknesses. After a long period of design and development, the team identified the following platform limitations:
+
+\begin{itemize}[leftmargin=1.5cm]
+    \item \textbf{Data automation.} User monitoring is highly dependent on manual input. If data is not entered on time and correctly during the performance of services, this will lead to an inevitable loss of effectiveness of the evaluation system.
+    \item \textbf{Data protection.} Since this version of Qamqorshy is only a prototype, there is no protection of users' personal data in the project architecture. When implemented, this task will be one of the key priorities for entering the market as a full-fledged product.
+    \item \textbf{The digital barrier.} Since people with disabilities and the elderly have a low level of digital literacy, the digital barrier may hinder the provision of services on the platform.
+\end{itemize}
+
+\subsection{Discussion Summary}
+
+Summing up the decisions made during the development of the project, it can be stated that Qamqorshy is a high-tech product in the field of research and development. During its development, the project successfully confirmed the hypothesis of creating a highly effective social tool based on modern web technologies. The project requires some improvements for further implementation. It is important to note that this version is evaluated as a high-quality prototype and can be presented as a large IT startup. The platform not only automates the search for help, but also lays the foundation for the formation of a responsible and loyal civil society, where technology serves as a tool for humanization and support.
+
+% ===== END ADDED BY CODEX: Chapter 4 full replacement =====
 
 \chapter{Conclusion}\label{ch:concl}
-In this research project, we decided to test the effectiveness of the Qamqorshy web service in supporting users in finding caregivers for their loved ones and pets. The survey results demonstrate that, after discovering our platform, people decided to use our web service for the following reasons: 1) to check their health, 2) to find doctors, 3) to find sitters for their children, 4) to find veterinarians for their pets, and 5) to monitor their families' well-being in one place.
-Evidence from previous studies,  is a new phenomenon that needs
-to be better understood,  This study conducted a systematic
-literature review, explaining the, describing the relevant
-features, More importantly, has been
-introduced, Our project Qamqorshy addresses, There are some limitations to this study though. For example, which kept us from making our results more
-empirically meaningful. The other limitation concerns the, The process of selecting appropriate design, Hence, some
-characteristics may be found 
-This study being the first step, a number of future studies will be
-carried out. These include:
-Overall,
+This research of Qamqorshy project identified a growing problem and provided a solution in the form of a digital platform for providing services to elderly, children and pets. As part of this research project, we decided to test the effectiveness of the Qamqorshy web service in helping users find caregivers for their loved ones and pets. Survey results show that after learning about our platform, people decided to use our web service for the following reasons:
+\begin{enumerate}
+    \item To provide services for the elderly
+    \item To find caregivers for their children
+    \item To find caregivers for their pets
+\end{enumerate}
 
-\appendix
-\chapter{Appendix}\label{app:B}
+Qamqorshy aims to provide a helping hand to address these issues by creating a web platform offering three types of care services. Our goal is to popularize this sector and reduce these dismal statistics, but to do so, we need trust, transparency, and convenience, which we have prioritized in our platform.
 
-\chapter*{References}
+Looking at other platforms, such as foreign or local alternative web platforms for hiring caregivers, reveals certain limitations, and this market needs to be developed more deeply for consumers. Our study compared several alternative platforms, revealing any shortcomings or limitations that underscore trust and ease of use.
+
+Our Qamqorshy project addresses key gaps in existing solutions by integrating multiple care services into a single platform with verification, feedback, and communication features.
+
+Nevertheless, Qamqorshy does have some understandable limitations. For example, the lack of real-world data currently prevents a meaningful assessment of the results. Further improvements could also be made to the project's scalability and the quality of caregiver verification.
+
+Overall, our Qamqorshy project strives to learn from others' experiences and address these shortcomings by adding the ability to integrate multiple care services into a single digital platform with features such as verification.
+The results of previous studies indicate that the caregiver market is an emerging phenomenon that requires a deeper understanding. This study conducted a systematic literature review, describing the current situation and the necessary characteristics to ensure trust and usability. More importantly, it presented a unified platform for providing care services. And the project clearly demonstrates its ambition to develop an effective and reliable platform for hiring caregivers for your loved ones and pets.
+
 \addcontentsline{toc}{chapter}{References}
-
+\renewcommand{\bibname}{References}
 \begin{thebibliography}{99}
 
-\bibitem{ref1} G. Mirzakulova, "SOCIAL ISOLATION OF ELDERLY PEOPLE IN URBAN SPACES"
+\bibitem{ref1} 
+G. Mirzakulova, ``SOCIAL ISOLATION OF ELDERLY PEOPLE IN URBAN SPACES''
 \url{https://bulletin-psysoc.kaznu.kz/index.php/1-psy/article/view/1963/1080}
 
-\bibitem{ref2} James Alexander Crewdson, " The Effect of Loneliness in the Elderly Population: A Review" \url{https://triggered.stanford.clockss.org/ServeContent?url=http://insights.sagepub.com%2Fredirect_file.php%3FfileId%3D7270%26filename%3D5439-HACCE-The-Effect-of-Loneliness-in-the-Elderly-Population%3A-A-Review.pdf%26fileType%3Dpdf}
+\bibitem{ref2} 
+James Alexander Crewdson, ``The Effect of Loneliness in the Elderly 
+Population: A Review'' 
+\url{https://triggered.stanford.clockss.org/ServeContent?url=http://insights.sagepub.com%2Fredirect_file.php%3FfileId%3D7270%26filename%3D5439-HACCE-The-Effect-of-Loneliness-in-the-Elderly-Population%3A-A-Review.pdf%26fileType%3Dpdf}
 
-\bibitem{ref3} B.K. Syzdyk, D.A. Mergembaev, "Parental responsibility for leaving children in danger"
+\bibitem{ref3} 
+B.K. Syzdyk, D.A. Mergembaev, ``Parental responsibility for leaving 
+children in danger''
 \url{https://law-vestnik.buketov.edu.kz/law/article/view/138}
 
 \bibitem{who2022}
-World Health Organization, ``Ageing and health,'' WHO Fact Sheets, 2022. [Online]. Available: \url{https://www.who.int/news-room/fact-sheets/detail/ageing-and-health}.
+World Health Organization, ``Ageing and health,'' WHO Fact Sheets, 2022. 
+[Online]. Available: 
+\url{https://www.who.int/news-room/fact-sheets/detail/ageing-and-health}.
 
 \bibitem{grandview2023}
-Grand View Research, ``Child Care Market Size, Share \& Trends Analysis Report,'' 2023. [Online]. Available: \url{https://www.grandviewresearch.com}.
+Grand View Research, ``Child Care Market Size, Share \& Trends Analysis 
+Report,'' 2023. [Online]. Available: 
+\url{https://www.grandviewresearch.com}.
 
 \bibitem{dillahunt2015}
-T.~R. Dillahunt and A.~R. Malone, ``The promise of the sharing economy among disadvantaged communities,'' in \textit{Proc. 33rd Annual ACM Conf. on Human Factors in Computing Systems (CHI 2015)}, ACM, 2015.
-
-\bibitem{einav2016}
-L.~Einav, C.~Farronato, and J.~Levin, ``Peer-to-peer markets,'' \textit{Annual Review of Economics}, vol.~8, pp.~615--635, 2016.
+T.~R. Dillahunt and A.~R. Malone, ``The promise of the sharing economy 
+among disadvantaged communities,'' in \textit{Proc. 33rd Annual ACM 
+Conf. on Human Factors in Computing Systems (CHI 2015)}, ACM, 2015.
 
 \bibitem{zervas2017}
-G.~Zervas, D.~Proserpio, and J.~W. Byers, ``The rise of the sharing economy: Estimating the impact of Airbnb on the hotel industry,'' \textit{Journal of Marketing Research}, vol.~54, no.~5, pp.~687--705, 2017.
+G.~Zervas, D.~Proserpio, and J.~W. Byers, ``The rise of the sharing 
+economy: Estimating the impact of Airbnb on the hotel industry,'' 
+\textit{Journal of Marketing Research}, vol.~54, no.~5, 
+pp.~687--705, 2017.
+
+\bibitem{bnstat2023}
+Bureau of National Statistics of the Republic of Kazakhstan, 
+``Labour Market Indicators,'' 2023. [Online]. Available: 
+\url{https://stat.gov.kz}.
+
+\bibitem{colombo2017}
+S.~Colombo et al., ``Working carers of older adults: A systematic 
+review,'' \textit{Health \& Social Care in the Community}, vol.~25, 
+no.~1, pp.~79--93, 2017.
+
+\bibitem{statista2023}
+Statista, ``Pet ownership in Kazakhstan and CIS countries,'' 2023. 
+[Online]. Available: \url{https://www.statista.com}.
+
+\bibitem{spreitzer2017}
+D.~Spreitzer, L.~Cameron, and L.~Garrett, ``Alternative work 
+arrangements: Two images of the new world of work,'' 
+\textit{Annual Review of Organizational Psychology}, vol.~4, 
+pp.~473--499, 2017.
+
+\bibitem{einav2016}
+L.~Einav, C.~Farronato, and J.~Levin, ``Peer-to-peer markets,'' 
+\textit{Annual Review of Economics}, vol.~8, pp.~615--635, 2016.
 
 \bibitem{agilemanifesto}
-Agile Manifesto Authors, ``Principles behind the Agile Manifesto,'' [Online]. Available: \url{https://agilemanifesto.org/principles}. [Accessed: Apr. 15, 2026].
+Agile Manifesto Authors, ``Principles behind the Agile Manifesto,'' 
+[Online]. Available: \url{https://agilemanifesto.org/principles}. 
+[Accessed: Apr. 15, 2026].
 
 \bibitem{naimi}
-Naimi.kz, ``Naimi.kz service marketplace,'' [Online]. Available: \url{https://naimi.kz/}. [Accessed: Apr. 15, 2026].
+Naimi.kz, ``Naimi.kz service marketplace,'' [Online]. Available: 
+\url{https://naimi.kz/}. [Accessed: Apr. 15, 2026].
 
 \bibitem{olx}
-OLX Kazakhstan, ``OLX.kz classifieds and services platform,'' [Online]. Available: \url{https://www.olx.kz/}. [Accessed: Apr. 15, 2026].
+OLX Kazakhstan, ``OLX.kz classifieds and services platform,'' 
+[Online]. Available: \url{https://www.olx.kz/}. 
+[Accessed: Apr. 15, 2026].
 
 \bibitem{nextjsapp}
-Vercel, ``Next.js Documentation: App Router,'' [Online]. Available: \url{https://nextjs.org/docs/app}. [Accessed: Apr. 17, 2026].
+Vercel, ``Next.js Documentation: App Router,'' [Online]. Available: 
+\url{https://nextjs.org/docs/app}. [Accessed: Apr. 17, 2026].
 
 \bibitem{reactcomponents}
-Meta Open Source, ``React Documentation: Describing the UI,'' [Online]. Available: \url{https://react.dev/learn/describing-the-ui}. [Accessed: Apr. 18, 2026].
+Meta Open Source, ``React Documentation: Describing the UI,'' 
+[Online]. Available: 
+\url{https://react.dev/learn/describing-the-ui}. 
+[Accessed: Apr. 18, 2026].
 
 \bibitem{typescript}
-Microsoft, ``TypeScript: JavaScript with Syntax for Types,'' [Online]. Available: \url{https://www.typescriptlang.org/}. [Accessed: Apr. 18, 2026].
+Microsoft, ``TypeScript: JavaScript with Syntax for Types,'' 
+[Online]. Available: \url{https://www.typescriptlang.org/}. 
+[Accessed: Apr. 18, 2026].
 
 \bibitem{tailwindutility}
-Tailwind Labs, ``Tailwind CSS Documentation: Styling with Utility Classes,'' [Online]. Available: \url{https://tailwindcss.com/docs/utility-first}. [Accessed: Apr. 20, 2026].
+Tailwind Labs, ``Tailwind CSS Documentation: Styling with Utility 
+Classes,'' [Online]. Available: 
+\url{https://tailwindcss.com/docs/utility-first}. 
+[Accessed: Apr. 20, 2026].
 
 \bibitem{fastapifeatures}
-FastAPI, ``FastAPI Documentation: Features,'' [Online]. Available: \url{https://fastapi.tiangolo.com/features/}. [Accessed: Apr. 20, 2026].
+FastAPI, ``FastAPI Documentation: Features,'' [Online]. Available: 
+\url{https://fastapi.tiangolo.com/features/}. 
+[Accessed: Apr. 20, 2026].
 
 \bibitem{pydanticmodels}
-Pydantic, ``Pydantic Documentation: Models,'' [Online]. Available: \url{https://docs.pydantic.dev/latest/concepts/models/}. [Accessed: Apr. 21, 2026].
+Pydantic, ``Pydantic Documentation: Models,'' [Online]. Available: 
+\url{https://docs.pydantic.dev/latest/concepts/models/}. 
+[Accessed: Apr. 21, 2026].
 
 \bibitem{sqlalchemyorm}
-SQLAlchemy, ``SQLAlchemy 2.0 Documentation: ORM,'' [Online]. Available: \url{https://docs.sqlalchemy.org/20/orm/}. [Accessed: Apr. 21, 2026].
+SQLAlchemy, ``SQLAlchemy 2.0 Documentation: ORM,'' [Online]. 
+Available: \url{https://docs.sqlalchemy.org/20/orm/}. 
+[Accessed: Apr. 21, 2026].
 
 \bibitem{alembicdocs}
-SQLAlchemy, ``Alembic Documentation,'' [Online]. Available: \url{https://alembic.sqlalchemy.org/}. [Accessed: Apr. 21, 2026].
+SQLAlchemy, ``Alembic Documentation,'' [Online]. Available: 
+\url{https://alembic.sqlalchemy.org/}. [Accessed: Apr. 21, 2026].
 
 \bibitem{postgresql}
-PostgreSQL Global Development Group, ``PostgreSQL: The World's Most Advanced Open Source Relational Database,'' [Online]. Available: \url{https://www.postgresql.org/}. [Accessed: Apr. 21, 2026].
+PostgreSQL Global Development Group, ``PostgreSQL: The World's Most 
+Advanced Open Source Relational Database,'' [Online]. Available: 
+\url{https://www.postgresql.org/}. [Accessed: Apr. 21, 2026].
 
 \bibitem{rfc7519}
-M. Jones, J. Bradley, and N. Sakimura, ``RFC 7519: JSON Web Token (JWT),'' Internet Engineering Task Force, 2015. [Online]. Available: \url{https://datatracker.ietf.org/doc/rfc7519/}. [Accessed: Apr. 21, 2026].
+M. Jones, J. Bradley, and N. Sakimura, ``RFC 7519: JSON Web Token 
+(JWT),'' Internet Engineering Task Force, 2015. [Online]. Available: 
+\url{https://datatracker.ietf.org/doc/rfc7519/}. 
+[Accessed: Apr. 21, 2026].
 
 \end{thebibliography}
+
+\clearpage
+\appendix
+% ===== BEGIN ADDED BY CODEX: Appendix A and B for combined document =====
+\chapter{Swagger API Documentation}\label{app:A}
+
+The below shown figures show how the Swagger UI interface looks like while documenting the REST API of Qamqorshy platform. The REST API of the platform uses the OpenAPI 3.1 standard, and offers end point access for authentications, users, bookings, communications, verifications, and admin functionalities.
+
+\section{General and Auth APIs}
+
+This section has the root endpoint together with authentication endpoints for registration, login, and logout.
+
+% BEGIN ADDED BY CODEX: figure reference
+The root API overview is shown in Figure~\ref{fig:swagger-overview-placeholder}, and the authentication endpoint group is shown in Figure~\ref{fig:swagger-auth-placeholder}.
+% END ADDED BY CODEX: figure reference
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth]{swagger_overview.jpg}
+\caption{Swagger UI overview with the root endpoint of the Qamqorshy API}
+\label{fig:swagger-overview-placeholder}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth]{swagger_auth.jpg}
+\caption{Authentication endpoints in Swagger UI}
+\label{fig:swagger-auth-placeholder}
+\end{figure}
+
+\section{User, Profile, and Caregiver APIs}
+
+These endpoints describe the user account area of the platform, including current user information, dashboard data, editable profile information, and caregiver listing and verification endpoints.
+
+% BEGIN ADDED BY CODEX: figure reference
+The user, profile, and caregiver API groups are shown in Figure~\ref{fig:swagger-users-placeholder}, Figure~\ref{fig:swagger-profile-placeholder}, and Figure~\ref{fig:swagger-caregivers-placeholder}.
+% END ADDED BY CODEX: figure reference
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth]{swagger_users.jpg}
+\caption{User endpoints for listing users, reading the current user, dashboard data, and user details}
+\label{fig:swagger-users-placeholder}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth]{swagger_profile.jpg}
+\caption{Profile endpoints for reading and updating user profile data}
+\label{fig:swagger-profile-placeholder}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth]{swagger_caregivers.jpg}
+\caption{Caregiver endpoints for browsing caregivers and administrative verification actions}
+\label{fig:swagger-caregivers-placeholder}
+\end{figure}
+
+\section{Booking APIs}
+
+The booking group contains the main business logic of the platform, including booking creation, open marketplace discovery, acceptance, counter-offers, client decisions, denial, status updates, and individual booking retrieval.
+
+% BEGIN ADDED BY CODEX: figure reference
+The booking endpoint group in Swagger UI is presented in Figure~\ref{fig:swagger-bookings-placeholder}.
+% END ADDED BY CODEX: figure reference
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth]{swagger_bookings.jpg}
+\caption{Booking endpoints documented in Swagger UI}
+\label{fig:swagger-bookings-placeholder}
+\end{figure}
+
+\section{Messages, Reviews, and Quality Update APIs}
+
+These APIs support direct communication between participants of a booking, image attachment upload, service reviews after completion, and quality progress reporting during active caregiving.
+
+% BEGIN ADDED BY CODEX: figure reference
+The communication-related Swagger endpoints are shown in Figure~\ref{fig:swagger-communication-placeholder}.
+% END ADDED BY CODEX: figure reference
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth]{swagger_communication.jpg}
+\caption{Messaging, review, and quality update endpoints in Swagger UI}
+\label{fig:swagger-communication-placeholder}
+\end{figure}
+
+\section{Language, Admin, and Verification Document APIs}
+
+The final API groups support localization, administrative statistics, and caregiver verification document management, including document upload, deletion, listing, and administrator review.
+
+% BEGIN ADDED BY CODEX: figure reference
+The localization, administration, and verification document endpoints are presented in Figure~\ref{fig:swagger-admin-placeholder}.
+% END ADDED BY CODEX: figure reference
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth]{swagger_admin.jpg}
+\caption{Localization, administration, and verification document endpoints in Swagger UI}
+\label{fig:swagger-admin-placeholder}
+\end{figure}
+
+\chapter{Platform Diagrams and Schemes}\label{app:B}
+
+This appendix contains diagrams rendered directly in LaTeX to illustrate the structure and workflows of the Qamqorshy platform. The diagrams are based on the implemented backend routes, data entities, and interaction logic described in the documentation.
+
+\section{Booking Workflow Activity Diagram}
+
+The following scheme represents the typical booking flow from the client request to service completion and review.
+
+% BEGIN ADDED BY CODEX: figure reference
+The booking and negotiation workflow activity diagram is shown in Figure~\ref{fig:appendix-booking-activity}.
+% END ADDED BY CODEX: figure reference
+
+\begin{center}
+\resizebox{0.62\textwidth}{!}{
+\begin{tikzpicture}[
+    box/.style={rectangle, draw=black!60, rounded corners=4pt, minimum width=4.8cm, minimum height=1.0cm, align=center, fill=blue!5, font=\small},
+    decision/.style={diamond, draw=black!70, aspect=2.0, align=center, fill=gray!8, inner sep=1.5pt, font=\small},
+    arr/.style={-{Stealth[length=3mm]}, thick}
+]
+\node[box] (start) {Client creates booking};
+\node[box, below=1.5cm of start] (available) {Booking becomes available};
+\node[box, below=1.5cm of available] (counter) {Caregiver accepts or counters};
+\node[decision, below=1.9cm of counter] (decision) {Client accepts\\offer?};
+\node[box, below left=1.8cm and 2.4cm of decision] (assigned) {Booking assigned};
+\node[box, below right=1.8cm and 2.4cm of decision] (denied) {Booking denied or\\remains open};
+\node[box, below=1.8cm of assigned] (service) {Messages and quality updates};
+\node[box, below=1.5cm of service] (done) {Client leaves review};
+
+\draw[arr] (start) -- (available);
+\draw[arr] (available) -- (counter);
+\draw[arr] (counter) -- (decision);
+\draw[arr] (decision) -- node[above left, font=\footnotesize]{yes} (assigned);
+\draw[arr] (decision) -- node[above right, font=\footnotesize]{no} (denied);
+\draw[arr] (assigned) -- (service);
+\draw[arr] (service) -- (done);
+\end{tikzpicture}
+}
+\captionof{figure}{Activity diagram of the booking and negotiation workflow}
+\label{fig:appendix-booking-activity}
+\end{center}
+
+\section{Verification Workflow Diagram}
+
+This workflow illustrates how caregiver verification documents move through the platform from upload to final administrative decision.
+
+% BEGIN ADDED BY CODEX: figure reference
+The caregiver document verification workflow is illustrated in Figure~\ref{fig:appendix-verification-workflow}.
+% END ADDED BY CODEX: figure reference
+
+\begin{center}
+\resizebox{0.92\textwidth}{!}{
+\begin{tikzpicture}[
+    box/.style={rectangle, draw=black!60, rounded corners=4pt, minimum width=4.8cm, minimum height=1.0cm, align=center, fill=blue!5, font=\small},
+    decision/.style={diamond, draw=black!70, aspect=2.0, align=center, fill=gray!8, inner sep=1.5pt, font=\small},
+    arr/.style={-{Stealth[length=3mm]}, thick}
+]
+\node[box] (upload) {Caregiver uploads document};
+\node[box, below=1.5cm of upload] (store) {System creates pending record};
+\node[box, below=1.5cm of store] (adminlist) {Administrator reviews document};
+\node[decision, below=1.9cm of adminlist] (review) {Approve\\document?};
+\node[box, below left=1.8cm and 2.4cm of review] (approved) {Document approved};
+\node[box, below right=1.8cm and 2.4cm of review] (rejected) {Document rejected\\with comment};
+\node[box, below=1.8cm of approved] (status) {Caregiver status recalculated};
+
+\draw[arr] (upload) -- (store);
+\draw[arr] (store) -- (adminlist);
+\draw[arr] (adminlist) -- (review);
+\draw[arr] (review) -- node[above left, font=\footnotesize]{yes} (approved);
+\draw[arr] (review) -- node[above right, font=\footnotesize]{no} (rejected);
+\draw[arr] (approved) -- (status);
+\draw[arr] (rejected) |- (status);
+\end{tikzpicture}
+}
+\captionof{figure}{Workflow diagram for caregiver verification documents}
+\label{fig:appendix-verification-workflow}
+\end{center}
+
+\section{System Component Scheme}
+
+The following component diagram shows the major technical layers of the Qamqorshy system and the main interactions between them.
+
+% BEGIN ADDED BY CODEX: figure reference
+The main technical components and their interactions are shown in Figure~\ref{fig:appendix-components}.
+% END ADDED BY CODEX: figure reference
+
+\begin{center}
+\resizebox{\textwidth}{!}{
+\begin{tikzpicture}[
+    box/.style={rectangle, draw=black!60, rounded corners=4pt, minimum width=3.8cm, minimum height=1.2cm, align=center, fill=blue!5, font=\small},
+    db/.style={rectangle, draw=black!60, rounded corners=4pt, minimum width=3.8cm, minimum height=1.2cm, align=center, fill=green!8, font=\small},
+    storage/.style={rectangle, draw=black!60, rounded corners=4pt, minimum width=3.8cm, minimum height=1.2cm, align=center, fill=orange!8, font=\small},
+    arr/.style={-{Stealth[length=3mm]}, thick}
+]
+\node[box] (browser) {User Browser};
+\node[box, right=2.8cm of browser] (frontend) {Next.js Frontend\\React + Tailwind CSS};
+\node[box, right=2.8cm of frontend] (backend) {FastAPI Backend\\Python + Pydantic};
+\node[db, below=2cm of backend] (database) {PostgreSQL Database\\SQLAlchemy + Alembic};
+\node[storage, above=2cm of backend] (uploads) {Uploads Storage\\Documents + Attachments};
+
+\draw[arr] (browser) -- node[above, font=\footnotesize]{HTTPS} (frontend);
+\draw[arr] (frontend) -- node[above, font=\footnotesize]{REST API / JSON} (backend);
+\draw[arr] (backend) -- node[right, font=\footnotesize]{ORM Queries} (database);
+\draw[arr] (backend) -- node[right, font=\footnotesize]{File write/read} (uploads);
+\end{tikzpicture}
+}
+\captionof{figure}{High-level component scheme of the Qamqorshy platform}
+\label{fig:appendix-components}
+\end{center}
+
+\section{Data Model Scheme}
+
+The data model below summarizes the main persistent entities of the backend and the most important relationships between them. To keep the scheme readable, some secondary foreign-key roles inside message, review, quality update, and ignored booking records are simplified in the visual presentation.
+
+% BEGIN ADDED BY CODEX: figure reference
+The simplified backend data model is presented in Figure~\ref{fig:appendix-data-model}.
+% END ADDED BY CODEX: figure reference
+
+\begin{center}
+\resizebox{0.95\textwidth}{!}{
+\begin{tikzpicture}[
+    entity/.style={rectangle, draw=black!60, rounded corners=4pt, minimum width=3cm, minimum height=1cm, align=center, fill=orange!7, font=\small},
+    arr/.style={-{Stealth[length=2.5mm]}, thick}
+]
+\node[entity] (user) at (0,0) {User};
+\node[entity] (client) at (-4.2,-2.0) {ClientProfile};
+\node[entity] (caregiver) at (4.2,-2.0) {CaregiverProfile};
+\node[entity] (recipient) at (-7.0,-4.2) {CareRecipient};
+\node[entity] (document) at (7.0,-4.2) {VerificationDocument};
+\node[entity] (booking) at (0,-4.6) {Booking};
+\node[entity] (message) at (-6.5,-7.0) {Message};
+\node[entity] (review) at (-2.2,-7.0) {Review};
+\node[entity] (quality) at (2.2,-7.0) {QualityUpdate};
+\node[entity] (ignored) at (6.5,-7.0) {IgnoredBooking};
+
+\draw[arr] (user) -- node[above left, font=\footnotesize]{1:1} (client);
+\draw[arr] (user) -- node[above right, font=\footnotesize]{1:1} (caregiver);
+\draw[arr] (client) -- node[left, font=\footnotesize]{1:n} (recipient);
+\draw[arr] (client) -- node[above left, font=\footnotesize]{client role} (booking);
+\draw[arr] (caregiver) -- node[above right, font=\footnotesize]{assigned role} (booking);
+\draw[arr] (caregiver) -- node[right, font=\footnotesize]{1:n} (document);
+\draw[arr] (booking) -- node[above left, font=\footnotesize]{1:n} (message);
+\draw[arr] (booking) -- node[left, font=\footnotesize]{1:n} (review);
+\draw[arr] (booking) -- node[right, font=\footnotesize]{1:n} (quality);
+\draw[arr] (booking) -- node[above right, font=\footnotesize]{1:n} (ignored);
+\end{tikzpicture}
+}
+\captionof{figure}{Simplified data model of the Qamqorshy backend}
+\label{fig:appendix-data-model}
+\end{center}
+
+\clearpage
+% ===== END ADDED BY CODEX: Appendix A and B for combined document =====
 
 \end{document}
