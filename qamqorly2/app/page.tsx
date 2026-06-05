@@ -18,6 +18,7 @@ import ServicesShowcase from '@/components/home/services-showcase'
 import { getCurrentUser } from '@/lib/auth'
 import { getDictionary, getLangFromCookies, type Lang } from '@/lib/i18n'
 import PrimaryButton from '@/shared/ui/buttons/primary-button'
+import LandingLink from '@/shared/ui/landing-link'
 
 type CareType = 'CHILD' | 'PET' | 'ELDER'
 
@@ -389,16 +390,16 @@ export default async function Page() {
                 {copy.serviceCards.map((item) => {
                   const Icon = serviceIcons[item.type]
                   return (
-                    <a
+                    <LandingLink
                       key={item.type}
-                      href="#services"
+                      href="/#services"
                       className="group flex h-full flex-col items-center rounded-[1.15rem] border border-white/85 bg-white/74 p-4 text-center shadow-[0_14px_32px_rgba(96,72,50,0.05)] transition hover:-translate-y-0.5 hover:bg-white/90"
                     >
                       <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#f4ebe1] text-[#8d6241] transition-transform group-hover:scale-105">
                         <Icon className="h-5 w-5" />
                       </span>
                       <span className="mt-3 font-serif text-xl font-semibold text-[#2d3147]">{item.title}</span>
-                    </a>
+                    </LandingLink>
                   )
                 })}
               </div>
@@ -568,14 +569,14 @@ export default async function Page() {
                   <p className="text-xs font-semibold uppercase text-[#8d6241]">{copy.footerLinksTitle}</p>
                   <div className="mt-3 grid gap-2 text-sm text-slate-600">
                     {copy.footerLinks.map((link) => (
-                      <a
+                      <LandingLink
                         key={link.href}
                         href={link.href === '/book' ? primaryCtaHref : link.href}
                         className="inline-flex items-center gap-2 transition-colors hover:text-[#8d6241]"
                       >
                         <ArrowRight className="h-4 w-4" />
                         {link.label}
-                      </a>
+                      </LandingLink>
                     ))}
                   </div>
                 </div>

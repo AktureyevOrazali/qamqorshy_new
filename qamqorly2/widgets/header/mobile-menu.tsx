@@ -6,6 +6,8 @@ import { X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 
+import LandingLink from '@/shared/ui/landing-link'
+
 import Brand from './brand'
 
 type MobileMenuProps = {
@@ -42,15 +44,33 @@ export default function MobileMenu({ session, labels, langSwitcher, logoutButton
     }
   }, [open])
 
-  const navLink = (href: string, text: string) => (
-    <Link
+  const closeMenu = () => {
+    document.body.style.overflow = ''
+    setOpen(false)
+  }
+
+  const navLink = (href: string, text: string) => {
+    const classes =
+      'block rounded-2xl px-4 py-3 text-sm font-semibold text-[#2d3147] transition-colors duration-200 hover:bg-[#faf9f6] hover:text-[#8d6241]'
+
+    if (href === '/' || href.startsWith('/#')) {
+      return (
+        <LandingLink href={href} onClick={closeMenu} className={classes}>
+          {text}
+        </LandingLink>
+      )
+    }
+
+    return (
+      <Link
       href={href}
-      onClick={() => setOpen(false)}
-      className="block rounded-2xl px-4 py-3 text-sm font-semibold text-[#2d3147] transition-colors duration-200 hover:bg-[#faf9f6] hover:text-[#8d6241]"
-    >
-      {text}
-    </Link>
-  )
+        onClick={closeMenu}
+        className={classes}
+      >
+        {text}
+      </Link>
+    )
+  }
 
   return (
     <div className="md:hidden">
@@ -71,9 +91,9 @@ export default function MobileMenu({ session, labels, langSwitcher, logoutButton
       <div className={`mobile-menu-panel ${open ? 'open' : ''}`}>
         <div className="flex min-h-0 flex-1 flex-col">
           <div className="flex items-center justify-between border-b border-[#e7dbcf]/50 px-5 py-4 sm:px-6 sm:py-5">
-            <Link href="/" onClick={() => setOpen(false)} className="group flex items-center gap-2">
+            <LandingLink href="/" onClick={closeMenu} className="group flex items-center gap-2">
               <Brand compact />
-            </Link>
+            </LandingLink>
             <button
               onClick={() => setOpen(false)}
               className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 transition-colors duration-200 hover:bg-slate-50 hover:text-[#8d6241]"
@@ -113,7 +133,7 @@ export default function MobileMenu({ session, labels, langSwitcher, logoutButton
               <div className="flex flex-wrap gap-2">
                 <Link
                   href={session?.role === 'ADMIN' ? '/dashboard' : '/profile'}
-                  onClick={() => setOpen(false)}
+                  onClick={closeMenu}
                   className="flex-1 rounded-full border border-[#8d6241] px-4 py-2.5 text-center text-xs font-bold text-[#8d6241] transition-colors duration-200 hover:bg-[#8d6241] hover:text-white"
                 >
                   {session?.role === 'ADMIN' ? labels.dashboard : labels.profile}
@@ -124,14 +144,14 @@ export default function MobileMenu({ session, labels, langSwitcher, logoutButton
               <div className="grid gap-2 sm:grid-cols-2">
                 <Link
                   href="/login"
-                  onClick={() => setOpen(false)}
+                  onClick={closeMenu}
                   className="rounded-full border border-[#8d6241] px-4 py-2.5 text-center text-xs font-bold text-[#8d6241] transition-colors duration-200 hover:bg-[#faf9f6]"
                 >
                   {labels.login}
                 </Link>
                 <Link
                   href="/register"
-                  onClick={() => setOpen(false)}
+                  onClick={closeMenu}
                   className="rounded-full bg-[#8d6241] px-4 py-2.5 text-center text-xs font-bold text-white transition-colors duration-200 hover:bg-[#724f35]"
                 >
                   {labels.register}

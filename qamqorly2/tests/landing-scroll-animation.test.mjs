@@ -31,3 +31,23 @@ test('landing page uses scroll reveal hooks for section-level transitions', () =
   assert.match(globals, /\[data-reveal\]\.is-visible/)
   assert.match(reveal, /IntersectionObserver/)
 })
+
+test('landing anchor links use the shared smooth-scroll link component', () => {
+  const routerLink = readProjectFile('shared/ui/router-link.tsx')
+  const primaryButton = readProjectFile('shared/ui/buttons/primary-button.tsx')
+  const mobileMenu = readProjectFile('widgets/header/mobile-menu.tsx')
+  const header = readProjectFile('widgets/header/header.tsx')
+  const page = readProjectFile('app/page.tsx')
+  const landingLink = readProjectFile('shared/ui/landing-link.tsx')
+
+  assert.match(routerLink, /import LandingLink from '@\/shared\/ui\/landing-link'/)
+  assert.match(primaryButton, /import LandingLink from '@\/shared\/ui\/landing-link'/)
+  assert.match(mobileMenu, /import LandingLink from '@\/shared\/ui\/landing-link'/)
+  assert.match(header, /import LandingLink from '@\/shared\/ui\/landing-link'/)
+  assert.doesNotMatch(page, /href="#services"/)
+  assert.match(landingLink, /ANIMATION_DURATION_MS/)
+  assert.match(landingLink, /requestAnimationFrame/)
+  assert.match(landingLink, /easeInOutCubic/)
+  assert.match(landingLink, /window\.history\.pushState/)
+  assert.match(landingLink, /targetTop\s*=\s*0/)
+})

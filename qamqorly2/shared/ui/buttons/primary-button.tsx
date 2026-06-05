@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import clsx from 'clsx'
 
+import LandingLink from '@/shared/ui/landing-link'
+
 interface PrimaryButtonProps {
   text: string
   variant?: 'filled' | 'outlined'
@@ -30,6 +32,14 @@ const PrimaryButton = ({
   )
 
   if (href) {
+    if (href === '/' || href.startsWith('/#')) {
+      return (
+        <LandingLink href={href} className={classes}>
+          {text}
+        </LandingLink>
+      )
+    }
+
     return (
       <Link href={href} className={classes}>
         {text}
