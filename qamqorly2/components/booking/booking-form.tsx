@@ -59,6 +59,8 @@ export default function BookingForm({
     return (rates[serviceType] || 0) * duration
   }, [serviceType, duration])
 
+  const taskOptions = dict.booking.tasks?.[serviceType] || {}
+
   const stepsShort = {
     ru: ['Услуга', 'Специалист', 'Детали', 'Готово'],
     en: ['Service', 'Expert', 'Details', 'Done'],
@@ -142,6 +144,10 @@ export default function BookingForm({
       setCustomPrice('')
     }
   }, [caregiverId, duration, caregivers])
+
+  useEffect(() => {
+    setSelectedTasks([])
+  }, [serviceType])
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -324,7 +330,7 @@ export default function BookingForm({
                 <div className="space-y-3">
                   <label className="pl-1 text-[9px] font-black uppercase tracking-widest text-slate-400">{dict.booking.tasksLabel}</label>
                   <div className="grid gap-2 sm:grid-cols-2">
-                    {Object.entries(dict.booking.tasks).map(([key, label]) => (
+                    {Object.entries(taskOptions).map(([key, label]) => (
                       <button
                         key={key}
                         type="button"

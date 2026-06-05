@@ -8,30 +8,104 @@ type Booking = {
   id: string
   serviceType: string
   scheduledAt: string
+  duration?: number
   status: string
   caregiverId?: string
+  price?: number | null
+  address?: string | null
+  notes?: string | null
+  tasks?: unknown
+  client?: {
+    fullName?: string | null
+    clientProfile?: {
+      address?: string | null
+      about?: string | null
+    } | null
+  } | null
   reviews: any[]
 }
 
 type Update = {
   id: string
   text: string
-  checklist?: string
+  checklist?: string | string[] | null
   createdAt: string
 }
 
-const PRESET_MESSAGES = {
-  ru: ['Уход начат', 'Обед завершен', 'Прогулка завершена', 'Лекарства приняты', 'Гигиенические процедуры выполнены'],
-  en: ['Care started', 'Lunch finished', 'Walk finished', 'Medication taken', 'Hygiene procedures done'],
-  kz: ['Күтім басталды', 'Түскі ас аяқталды', 'Серуендеу аяқталды', 'Дәрі қабылданды', 'Гигиеналық процедуралар орындалды'],
+const QUICK_REPLY_OPTIONS = {
+  ru: ['Уход', 'Питание', 'Прогулка', 'Лекарства', 'Гигиена'],
+  en: ['Care', 'Meal', 'Walk', 'Medication', 'Hygiene'],
+  kz: ['Күтім', 'Тамақтану', 'Серуен', 'Дәрі', 'Гигиена'],
+}
+
+const TASK_PROGRESS_OPTIONS = {
+  ru: ['Начато', 'В процессе', 'Завершено'],
+  en: ['Started', 'Ongoing', 'Finished'],
+  kz: ['Басталды', 'Жалғасуда', 'Аяқталды'],
+}
+
+const formatChecklist = (checklist: Update['checklist']) => {
+  if (Array.isArray(checklist)) {
+    return checklist.join(', ')
+  }
+  return typeof checklist === 'string' ? checklist : ''
+}
+
+const parseTasks = (tasks: unknown): string[] => {
+  if (Array.isArray(tasks)) {
+    return tasks.map((task) => String(task).trim()).filter(Boolean)
+  }
+
+  if (typeof tasks === 'string') {
+    try {
+      const parsed = JSON.parse(tasks)
+      if (Array.isArray(parsed)) {
+        return parsed.map((task) => String(task).trim()).filter(Boolean)
+      }
+    } catch {
+      return tasks
+        .split(',')
+        .map((task) => task.replace(/[\[\]"]+/g, '').trim())
+        .filter(Boolean)
+    }
+  }
+
+  return []
+}
+
+const formatTask = (task: string) =>
+  task
+    .toLowerCase()
+    .replace(/_/g, ' ')
+    .replace(/(^|\s)\S/g, (letter) => letter.toUpperCase())
+
+const formatDateTime = (value: string | Date) =>
+  new Date(value).toLocaleString(undefined, {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+
+const getClientName = (booking?: Booking) => booking?.client?.fullName || 'Client'
+
+const getBookingAddress = (booking?: Booking) => booking?.address || booking?.client?.clientProfile?.address || ''
+
+const getServiceLabel = (serviceType: string) => {
+  if (serviceType === 'CHILD') return 'Child care'
+  if (serviceType === 'PET') return 'Pet care'
+  if (serviceType === 'ELDER') return 'Elder care'
+  return serviceType
 }
 
 export default function UpdatesPanel({ canPost, dict, lang = 'ru' }: { canPost: boolean; dict: any; lang?: 'ru' | 'en' | 'kz' }) {
   const [bookings, setBookings] = useState<Booking[]>([])
   const [bookingId, setBookingId] = useState('')
   const [updates, setUpdates] = useState<Update[]>([])
-  const [text, setText] = useState('')
-  const [checklist, setChecklist] = useState('')
+  const [quickReply, setQuickReply] = useState('')
+  const [taskProgress, setTaskProgress] = useState('')
+  const [comment, setComment] = useState('')
   const [loading, setLoading] = useState(false)
   const [search, setSearch] = useState('')
   const [rating, setRating] = useState(5)
@@ -39,7 +113,9 @@ export default function UpdatesPanel({ canPost, dict, lang = 'ru' }: { canPost: 
   const [submittingReview, setSubmittingReview] = useState(false)
   // lang is now passed as a prop to avoid SSR issues with 'document'
 
-  const presets = PRESET_MESSAGES[lang] || PRESET_MESSAGES.ru
+  const quickReplies = QUICK_REPLY_OPTIONS[lang] || QUICK_REPLY_OPTIONS.ru
+  const taskProgressOptions = TASK_PROGRESS_OPTIONS[lang] || TASK_PROGRESS_OPTIONS.ru
+  const selectedProgressSummary = quickReply && taskProgress ? `${quickReply}: ${taskProgress}` : ''
 
   const loadBookings = useCallback(async () => {
     const res = await fetch('/api/bookings')
@@ -69,12 +145,17 @@ export default function UpdatesPanel({ canPost, dict, lang = 'ru' }: { canPost: 
     if (!bookingId) {
       return
     }
+    setQuickReply('')
+    setTaskProgress('')
+    setComment('')
     void loadUpdates(bookingId)
   }, [bookingId, loadUpdates])
 
   const submitUpdate = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!bookingId || !text.trim()) {
+    const trimmedProgressSummary = selectedProgressSummary.trim()
+    const trimmedComment = comment.trim()
+    if (!bookingId || !trimmedProgressSummary) {
       return
     }
     const res = await fetch('/api/quality-updates', {
@@ -82,15 +163,16 @@ export default function UpdatesPanel({ canPost, dict, lang = 'ru' }: { canPost: 
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         bookingId,
-        text,
-        checklist,
+        text: trimmedComment || trimmedProgressSummary,
+        checklist: trimmedProgressSummary,
       }),
     })
     if (!res.ok) {
       return
     }
-    setText('')
-    setChecklist('')
+    setQuickReply('')
+    setTaskProgress('')
+    setComment('')
     loadUpdates(bookingId)
   }
 
@@ -150,9 +232,20 @@ export default function UpdatesPanel({ canPost, dict, lang = 'ru' }: { canPost: 
   }
 
   const selectedBooking = bookings.find((b) => b.id === bookingId)
+  const selectedTasks = parseTasks(selectedBooking?.tasks)
+  const selectedStart = selectedBooking ? new Date(selectedBooking.scheduledAt) : null
+  const selectedEnd =
+    selectedStart && selectedBooking?.duration
+      ? new Date(selectedStart.getTime() + selectedBooking.duration * 60 * 60 * 1000)
+      : null
+  const selectedTaskLabels = selectedTasks.map((task) => {
+    const label = selectedBooking ? dict?.booking?.tasks?.[selectedBooking.serviceType]?.[task] : null
+    return typeof label === 'string' ? label : formatTask(task)
+  })
   
   const filteredBookings = bookings.filter(b => 
     b.serviceType.toLowerCase().includes(search.toLowerCase()) ||
+    getClientName(b).toLowerCase().includes(search.toLowerCase()) ||
     new Date(b.scheduledAt).toLocaleString().toLowerCase().includes(search.toLowerCase())
   )
 
@@ -181,15 +274,24 @@ export default function UpdatesPanel({ canPost, dict, lang = 'ru' }: { canPost: 
                 bookingId === item.id ? 'border-[#8d6241] bg-[#faf7f5] shadow-md' : 'border-slate-50 bg-white hover:border-[#e7dbcf]'
               }`}
             >
-              <div className="flex items-center justify-between">
-                <p className="font-bold text-sm text-[#2d3147]">{item.serviceType}</p>
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="truncate font-bold text-sm text-[#2d3147]">{getServiceLabel(item.serviceType)}</p>
+                  <p className="mt-1 truncate text-[11px] font-semibold text-[#8d6241]">{getClientName(item)}</p>
+                </div>
                 <span className={`text-[8px] px-2 py-0.5 rounded-full font-black uppercase tracking-widest ${
                   item.status === 'COMPLETED' ? 'bg-slate-100 text-slate-400' : 'bg-emerald-50 text-emerald-600 border border-emerald-100'
                 }`}>
                   {item.status}
                 </span>
               </div>
-              <p className="text-[10px] mt-2 text-slate-400 font-medium">{new Date(item.scheduledAt).toLocaleString()}</p>
+              <div className="mt-3 grid grid-cols-2 gap-2 text-[10px] font-medium text-slate-400">
+                <span className="truncate">{formatDateTime(item.scheduledAt)}</span>
+                <span className="text-right">{item.duration ? `${item.duration}h` : 'Time TBD'}</span>
+              </div>
+              {getBookingAddress(item) && (
+                <p className="mt-2 truncate text-[10px] text-slate-400">{getBookingAddress(item)}</p>
+              )}
             </button>
           ))}
           {filteredBookings.length === 0 && (
@@ -205,7 +307,7 @@ export default function UpdatesPanel({ canPost, dict, lang = 'ru' }: { canPost: 
         <div className="p-8 pb-4 border-b border-slate-50">
           <div className="flex justify-between items-center">
             <h2 className="font-serif text-3xl font-semibold text-[#2d3147]">
-              {lang === 'ru' ? 'Обновления' : 'Updates'} {selectedBooking && <span className="text-[#8d6241]/60"> — {selectedBooking.serviceType}</span>}
+              {lang === 'ru' ? 'Обновления' : 'Updates'} {selectedBooking && <span className="text-[#8d6241]/60"> — {getServiceLabel(selectedBooking.serviceType)}</span>}
             </h2>
             {selectedBooking && selectedBooking.status !== 'COMPLETED' && canPost && (
               <button 
@@ -220,6 +322,82 @@ export default function UpdatesPanel({ canPost, dict, lang = 'ru' }: { canPost: 
         </div>
 
         <div className="flex-1 overflow-y-auto p-8 custom-scrollbar">
+          {selectedBooking && (
+            <div className="mb-6 rounded-[1.5rem] border border-[#e7dbcf] bg-[#fffdfb] p-5 shadow-sm">
+              <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+                <div className="min-w-0">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                    {lang === 'ru' ? 'Выбранный заказ' : 'Selected booking'}
+                  </p>
+                  <h3 className="mt-1 truncate font-serif text-2xl font-semibold text-[#2d3147]">
+                    {getServiceLabel(selectedBooking.serviceType)} for {getClientName(selectedBooking)}
+                  </h3>
+                </div>
+                <div className="rounded-full bg-[#faf7f5] px-4 py-2 text-[10px] font-black uppercase tracking-widest text-[#8d6241]">
+                  {selectedBooking.status}
+                </div>
+              </div>
+
+              <div className="mt-4 grid gap-3 md:grid-cols-4">
+                <div className="rounded-2xl bg-[#faf9f6] p-3">
+                  <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">Client</p>
+                  <p className="mt-1 truncate text-sm font-semibold text-[#2d3147]">{getClientName(selectedBooking)}</p>
+                </div>
+                <div className="rounded-2xl bg-[#faf9f6] p-3">
+                  <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">Starts</p>
+                  <p className="mt-1 text-sm font-semibold text-[#2d3147]">
+                    {selectedStart ? formatDateTime(selectedBooking.scheduledAt) : 'TBD'}
+                  </p>
+                </div>
+                <div className="rounded-2xl bg-[#faf9f6] p-3">
+                  <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">Ends</p>
+                  <p className="mt-1 text-sm font-semibold text-[#2d3147]">
+                    {selectedEnd ? formatDateTime(selectedEnd) : 'TBD'}
+                  </p>
+                </div>
+                <div className="rounded-2xl bg-[#faf9f6] p-3">
+                  <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">Duration</p>
+                  <p className="mt-1 text-sm font-semibold text-[#2d3147]">{selectedBooking.duration ? `${selectedBooking.duration}h` : 'TBD'}</p>
+                </div>
+              </div>
+
+              {(getBookingAddress(selectedBooking) || selectedBooking.price || selectedTasks.length > 0 || selectedBooking.notes) && (
+                <div className="mt-4 grid gap-3 md:grid-cols-2">
+                  {getBookingAddress(selectedBooking) && (
+                    <div className="rounded-2xl border border-slate-100 bg-white p-3">
+                      <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">Address</p>
+                      <p className="mt-1 text-sm leading-6 text-slate-600">{getBookingAddress(selectedBooking)}</p>
+                    </div>
+                  )}
+                  {selectedBooking.price ? (
+                    <div className="rounded-2xl border border-slate-100 bg-white p-3">
+                      <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">Offer</p>
+                      <p className="mt-1 text-sm font-semibold text-[#8d6241]">{Number(selectedBooking.price).toLocaleString()} KZT</p>
+                    </div>
+                  ) : null}
+                  {selectedTasks.length > 0 && (
+                    <div className="rounded-2xl border border-slate-100 bg-white p-3 md:col-span-2">
+                      <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">Tasks</p>
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        {selectedTaskLabels.map((task) => (
+                          <span key={task} className="rounded-full bg-[#faf7f5] px-3 py-1 text-[10px] font-bold text-[#5d6477]">
+                            {task}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {selectedBooking.notes && (
+                    <div className="rounded-2xl border border-slate-100 bg-white p-3 md:col-span-2">
+                      <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">Notes</p>
+                      <p className="mt-1 text-sm leading-6 text-slate-600">{selectedBooking.notes}</p>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
           {canPost && selectedBooking?.status !== 'COMPLETED' && (
             <form onSubmit={submitUpdate} className="grid grid-cols-1 gap-4 mb-10 bg-[#faf9f6]/50 p-6 rounded-[2rem] border border-slate-50">
             <div className="grid gap-4 md:grid-cols-2">
@@ -228,12 +406,12 @@ export default function UpdatesPanel({ canPost, dict, lang = 'ru' }: { canPost: 
                   {lang === 'ru' ? 'Быстрый ответ' : 'Quick reply'}
                 </label>
                 <select 
-                  onChange={(e) => setText(e.target.value)}
+                  onChange={(e) => setQuickReply(e.target.value)}
                   className="q-select text-sm"
-                  value=""
+                  value={quickReply}
                 >
-                  <option value="" disabled>{lang === 'ru' ? 'Выбрать готовый ответ...' : 'Choose preset...'}</option>
-                  {presets.map((m) => (
+                  <option value="" disabled>{lang === 'ru' ? 'Выбрать задачу...' : 'Choose task...'}</option>
+                  {quickReplies.map((m) => (
                     <option key={m} value={m}>{m}</option>
                   ))}
                 </select>
@@ -242,26 +420,30 @@ export default function UpdatesPanel({ canPost, dict, lang = 'ru' }: { canPost: 
                 <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest pl-1">
                   {lang === 'ru' ? 'Прогресс задач' : 'Task progress'}
                 </label>
-                <input
-                  value={checklist}
-                  onChange={(e) => setChecklist(e.target.value)}
-                  placeholder="..."
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm outline-none focus:border-[#8d6241]"
-                />
+                <select
+                  value={taskProgress}
+                  onChange={(e) => setTaskProgress(e.target.value)}
+                  className="q-select text-sm"
+                >
+                  <option value="" disabled>{lang === 'ru' ? 'Выбрать прогресс...' : 'Choose progress...'}</option>
+                  {taskProgressOptions.map((m) => (
+                    <option key={m} value={m}>{m}</option>
+                  ))}
+                </select>
               </div>
             </div>
 
             <textarea
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              placeholder="..."
+              value={comment}
+              onChange={(e) => setComment(e.target.value)}
+              placeholder={lang === 'ru' ? 'Дополнительный комментарий...' : 'Additional comment...'}
               className="min-h-24 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-[#8d6241]"
             />
             
             <button 
               type="submit"
               className="rounded-xl bg-[#8d6241] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#724f35] transition shadow-lg shadow-[#8d6241]/20"
-              disabled={!text.trim()}
+              disabled={!selectedProgressSummary}
             >
               {lang === 'ru' ? 'Отправить' : 'Send'}
             </button>
@@ -328,18 +510,32 @@ export default function UpdatesPanel({ canPost, dict, lang = 'ru' }: { canPost: 
         <div className="space-y-4">
           <h3 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest pl-1">{lang === 'ru' ? 'История' : 'Timeline'}</h3>
           <div className="space-y-4 relative before:absolute before:left-3 before:top-2 before:bottom-2 before:w-[1px] before:bg-slate-100 pl-8">
-            {updates.map((update) => (
-              <article key={update.id} className="relative">
-                <div className="absolute -left-[25px] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-[#8d6241] shadow-sm"></div>
-                <div className="rounded-2xl border border-slate-100 p-5 bg-white shadow-sm hover:shadow-md transition-shadow">
-                  <p className="text-sm text-slate-600 leading-relaxed font-sans">{update.text}</p>
-                  <div className="mt-3 flex items-center justify-between">
-                    <span className="text-[10px] font-bold text-[#8d6241]/40 uppercase tracking-widest">{update.checklist}</span>
-                    <span className="text-[9px] text-slate-400 font-medium">🕒 {new Date(update.createdAt).toLocaleString()}</span>
+            {updates.map((update) => {
+              const progress = formatChecklist(update.checklist)
+              const hasSeparateComment = !progress || update.text.trim() !== progress.trim()
+
+              return (
+                <article key={update.id} className="relative">
+                  <div className="absolute -left-[25px] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-[#8d6241] shadow-sm"></div>
+                  <div className="rounded-2xl border border-slate-100 p-5 bg-white shadow-sm hover:shadow-md transition-shadow">
+                    {progress && (
+                      <span className="mb-3 inline-flex rounded-full bg-[#faf7f5] px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#8d6241]">
+                        {progress}
+                      </span>
+                    )}
+                    {hasSeparateComment && (
+                      <p className="text-sm text-slate-600 leading-relaxed font-sans">{update.text}</p>
+                    )}
+                    <div className="mt-3 flex items-center justify-between">
+                      <span className="text-[10px] font-bold text-[#8d6241]/40 uppercase tracking-widest">
+                        {progress && hasSeparateComment ? (lang === 'ru' ? 'Комментарий' : 'Comment') : ''}
+                      </span>
+                      <span className="text-[9px] text-slate-400 font-medium">🕒 {new Date(update.createdAt).toLocaleString()}</span>
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              )
+            })}
             {updates.length === 0 && (
               <p className="text-sm text-slate-300 italic py-6">Здесь пока пусто...</p>
             )}

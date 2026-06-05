@@ -104,6 +104,7 @@ def read_user_dashboard(
 
         formatted_bookings.append({
             'id': b.id,
+            'offerGroupId': b.offerGroupId,
             'serviceType': b.serviceType,
             'scheduledAt': b.scheduledAt,
             'duration': b.duration,

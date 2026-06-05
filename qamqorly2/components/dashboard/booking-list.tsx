@@ -4,6 +4,7 @@ import { useState } from 'react'
 
 type Booking = {
   id: string
+  offerGroupId?: string | null
   serviceType: string
   scheduledAt: string
   duration?: number
@@ -140,11 +141,11 @@ export default function BookingList({ initialBookings, userRole, tx }: Props) {
     }
   }
 
-  const decideAsClient = async (booking: Booking, action: 'accept' | 'counter' | 'cancel') => {
+  const decideAsClient = async (booking: Booking, action: 'accept' | 'counter' | 'cancel' | 'publish') => {
     setActionBookingId(booking.id)
 
     try {
-      const payload: { action: 'accept' | 'counter' | 'cancel'; price?: number } = { action }
+      const payload: { action: 'accept' | 'counter' | 'cancel' | 'publish'; price?: number } = { action }
       if (action === 'counter') {
         payload.price = Number(getCounterValue(booking) || booking.price || 0)
       }
@@ -232,7 +233,9 @@ export default function BookingList({ initialBookings, userRole, tx }: Props) {
           const isClientNotification = userRole === 'CLIENT' && booking.status === 'PENDING' && booking.lastPriceProposedBy === 'CAREGIVER'
           const isCaregiverNotification = userRole === 'CAREGIVER' && booking.status === 'PENDING' && booking.lastPriceProposedBy === 'CLIENT'
           const waitingForClient = userRole === 'CAREGIVER' && booking.status === 'PENDING' && booking.lastPriceProposedBy === 'CAREGIVER'
-          const waitingForCaregiver = userRole === 'CLIENT' && booking.status === 'PENDING' && booking.lastPriceProposedBy === 'CLIENT'
+          const waitingForCaregiver = userRole === 'CLIENT' && booking.status === 'PENDING' && booking.lastPriceProposedBy === 'CLIENT' && Boolean(booking.caregiver)
+          const openMarketplaceRequest = userRole === 'CLIENT' && booking.status === 'PENDING' && !booking.caregiver
+          const caregiverDeclined = userRole === 'CLIENT' && booking.status === 'CANCELED' && booking.lastPriceProposedBy === 'CAREGIVER'
           const isExpanded = expandedId === booking.id
           const allowCounterInput = isClientNotification || isCaregiverNotification || counterBookingId === booking.id
 
@@ -321,9 +324,19 @@ export default function BookingList({ initialBookings, userRole, tx }: Props) {
                     {isClientNotification && (
                       <div className="rounded-[1.8rem] border border-amber-100 bg-amber-50 p-5">
                         <p className="text-[10px] font-black uppercase tracking-[0.18em] text-amber-700">Notification</p>
-                        <p className="mt-2 text-sm font-semibold text-[#2d3147]">Your caregiver proposed a new price.</p>
+                        <p className="mt-2 text-sm font-semibold text-[#2d3147]">A caregiver responded to your offer.</p>
                         <p className="mt-2 text-sm leading-6 text-slate-600">
-                          Review the updated amount. You can accept it, send another price, or cancel the booking.
+                          Confirm this caregiver, send another price, or publish the offer to all available caregivers.
+                        </p>
+                      </div>
+                    )}
+
+                    {caregiverDeclined && (
+                      <div className="rounded-[1.8rem] border border-rose-100 bg-rose-50 p-5">
+                        <p className="text-[10px] font-black uppercase tracking-[0.18em] text-rose-700">Caregiver unavailable</p>
+                        <p className="mt-2 text-sm font-semibold text-[#2d3147]">This caregiver could not accept the offer.</p>
+                        <p className="mt-2 text-sm leading-6 text-slate-600">
+                          You can send the same offer to all caregivers so someone else can respond.
                         </p>
                       </div>
                     )}
@@ -340,13 +353,19 @@ export default function BookingList({ initialBookings, userRole, tx }: Props) {
 
                     {waitingForClient && (
                       <div className="rounded-[1.8rem] border border-slate-100 bg-slate-50 p-5 text-sm leading-6 text-slate-500">
-                        You already sent a counter offer. The booking stays reserved for you while the client decides.
+                        Your response was sent. The booking waits for the client to confirm you.
                       </div>
                     )}
 
                     {waitingForCaregiver && (
                       <div className="rounded-[1.8rem] border border-slate-100 bg-slate-50 p-5 text-sm leading-6 text-slate-500">
                         Your counter offer was sent. Waiting for the caregiver to accept, counter, or cancel.
+                      </div>
+                    )}
+
+                    {openMarketplaceRequest && (
+                      <div className="rounded-[1.8rem] border border-slate-100 bg-slate-50 p-5 text-sm leading-6 text-slate-500">
+                        This offer is open to all caregivers. When someone responds, you will be able to confirm that caregiver.
                       </div>
                     )}
                   </div>
@@ -391,7 +410,7 @@ export default function BookingList({ initialBookings, userRole, tx }: Props) {
                       </div>
                     )}
 
-                    {!isClientNotification && !isCaregiverNotification && booking.status === 'PENDING' && (
+                    {!openMarketplaceRequest && !isClientNotification && !isCaregiverNotification && booking.status === 'PENDING' && (
                       <button
                         type="button"
                         onClick={() => setCounterBookingId(counterBookingId === booking.id ? null : booking.id)}
@@ -409,7 +428,7 @@ export default function BookingList({ initialBookings, userRole, tx }: Props) {
                           disabled={actionBookingId === booking.id}
                           className="rounded-[1.4rem] bg-[#8d6241] px-4 py-3 text-[11px] font-black uppercase tracking-[0.18em] text-white disabled:opacity-50"
                         >
-                          {actionBookingId === booking.id ? '...' : 'Accept offer'}
+                          {actionBookingId === booking.id ? '...' : 'Confirm caregiver'}
                         </button>
                         <button
                           type="button"
@@ -426,6 +445,27 @@ export default function BookingList({ initialBookings, userRole, tx }: Props) {
                           className="rounded-[1.4rem] border border-rose-100 px-4 py-3 text-[11px] font-black uppercase tracking-[0.18em] text-rose-600 disabled:opacity-50"
                         >
                           {actionBookingId === booking.id ? '...' : 'Cancel booking'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => decideAsClient(booking, 'publish')}
+                          disabled={actionBookingId === booking.id}
+                          className="rounded-[1.4rem] border border-[#8d6241]/30 px-4 py-3 text-[11px] font-black uppercase tracking-[0.18em] text-[#8d6241] disabled:opacity-50"
+                        >
+                          {actionBookingId === booking.id ? '...' : 'Send to all caregivers'}
+                        </button>
+                      </div>
+                    )}
+
+                    {caregiverDeclined && (
+                      <div className="mt-4 grid gap-2">
+                        <button
+                          type="button"
+                          onClick={() => decideAsClient(booking, 'publish')}
+                          disabled={actionBookingId === booking.id}
+                          className="rounded-[1.4rem] bg-[#8d6241] px-4 py-3 text-[11px] font-black uppercase tracking-[0.18em] text-white disabled:opacity-50"
+                        >
+                          {actionBookingId === booking.id ? '...' : 'Send to all caregivers'}
                         </button>
                       </div>
                     )}

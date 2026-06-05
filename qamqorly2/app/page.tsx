@@ -39,7 +39,6 @@ type FlowStep = {
 }
 
 type LandingCopy = {
-  heroEyebrow: string
   heroTitle: string
   heroLine: string
   primaryCta: string
@@ -73,7 +72,6 @@ type LandingCopy = {
 }
 
 const englishCopy: LandingCopy = {
-  heroEyebrow: 'Qamqorshy caregiving platform',
   heroTitle: 'Book trusted care for children, pets, and elderly family members.',
   heroLine:
     'Choose the care type, review what support includes, and send a booking request from one simple place.',
@@ -159,7 +157,6 @@ const englishCopy: LandingCopy = {
 }
 
 const russianCopy: LandingCopy = {
-  heroEyebrow: 'Платформа ухода Qamqorshy',
   heroTitle: 'Закажите надежную помощь для детей, питомцев и пожилых близких.',
   heroLine:
     'Выберите тип ухода, посмотрите, что входит в поддержку, и отправьте заявку на бронирование в одном понятном месте.',
@@ -245,7 +242,6 @@ const russianCopy: LandingCopy = {
 }
 
 const kazakhCopy: LandingCopy = {
-  heroEyebrow: 'Qamqorshy күтім платформасы',
   heroTitle: 'Балаларға, үй жануарларына және қарт жақындарға сенімді күтімге тапсырыс беріңіз.',
   heroLine:
     'Күтім түрін таңдаңыз, қолдауға не кіретінін көріңіз және брондау өтінімін бір түсінікті жерден жіберіңіз.',
@@ -368,12 +364,7 @@ export default async function Page() {
         <section data-reveal className={sectionClass}>
           <div className={shellClass}>
             <div className="relative mx-auto flex max-w-5xl flex-col items-center text-center">
-              <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#dccab8] bg-white/88 px-3 py-1.5 text-[11px] font-semibold uppercase text-[#8d6241]">
-                <Sparkles className="h-3.5 w-3.5 shrink-0" />
-                <span>{copy.heroEyebrow}</span>
-              </div>
-
-              <h1 className="mt-6 max-w-4xl font-serif text-[2.45rem] font-semibold leading-[1.02] text-[#2d3147] sm:text-[3.8rem] xl:text-[4.8rem]">
+              <h1 className="max-w-4xl font-serif text-[2.45rem] font-semibold leading-[1.02] text-[#2d3147] sm:text-[3.8rem] xl:text-[4.8rem]">
                 {isCaregiver ? home.heroCaregiverTitle : copy.heroTitle}
               </h1>
               <p className="mt-5 max-w-3xl text-base leading-7 text-slate-600 sm:text-lg">

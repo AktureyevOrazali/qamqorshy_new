@@ -122,6 +122,7 @@ class CareRecipient(Base):
 class Booking(Base):
     __tablename__ = "bookings"
     id = Column(String(36), primary_key=True, default=generate_uuid)
+    offerGroupId = Column(String(36), nullable=True, index=True)
     clientId = Column(String(36), ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
     caregiverId = Column(String(36), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
     serviceType = Column(Enum(ServiceType), nullable=False)

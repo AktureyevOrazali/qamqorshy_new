@@ -20,7 +20,7 @@ class CounterOfferRequest(BaseModel):
 
 
 class ClientDecisionRequest(BaseModel):
-    action: Literal['accept', 'counter', 'cancel']
+    action: Literal['accept', 'counter', 'cancel', 'publish']
     price: Optional[int] = None
 
 
@@ -49,6 +49,41 @@ def _require_positive_price(price: Optional[int]) -> int:
     if price is None or price <= 0:
         raise HTTPException(status_code=400, detail="Price must be greater than zero")
     return price
+
+
+def _ensure_offer_group(booking: Booking) -> str:
+    if not booking.offerGroupId:
+        booking.offerGroupId = booking.id
+    return booking.offerGroupId
+
+
+def _copy_booking_for_caregiver(booking: Booking, caregiver_id: str, price: Optional[int] = None) -> Booking:
+    offer_group_id = _ensure_offer_group(booking)
+    return Booking(
+        offerGroupId=offer_group_id,
+        clientId=booking.clientId,
+        caregiverId=caregiver_id,
+        serviceType=booking.serviceType,
+        scheduledAt=booking.scheduledAt,
+        duration=booking.duration,
+        tasks=booking.tasks,
+        address=booking.address,
+        notes=booking.notes,
+        checklist=booking.checklist,
+        price=price if price is not None else booking.price,
+        status=BookingStatus.PENDING,
+        lastPriceProposedBy=UserRole.CAREGIVER,
+        priceProposedAt=get_now(),
+    )
+
+
+def _ignore_open_booking_for_caregiver(db: Session, booking_id: str, caregiver_id: str) -> None:
+    existing = db.query(IgnoredBooking).filter(
+        IgnoredBooking.bookingId == booking_id,
+        IgnoredBooking.caregiverId == caregiver_id,
+    ).first()
+    if not existing:
+        db.add(IgnoredBooking(bookingId=booking_id, caregiverId=caregiver_id))
 
 
 def _clear_completed_booking_chat(db: Session, booking: Booking) -> None:
@@ -110,10 +145,12 @@ def create_booking(
         checklist=_normalize_collection_field(booking_in.checklist),
         price=price,
         status=status,
-        lastPriceProposedBy=None,
-        priceProposedAt=None,
+        lastPriceProposedBy=UserRole.CLIENT,
+        priceProposedAt=get_now(),
     )
     db.add(booking)
+    db.flush()
+    booking.offerGroupId = booking.id
     db.commit()
 
     saved_booking = _booking_query(db).filter(Booking.id == booking.id).first()
@@ -156,10 +193,15 @@ def get_available_bookings(
 
     selected_type = service_type or serviceType
 
-    query = _booking_query(db).filter(
-        Booking.caregiverId == None,
-        Booking.status == BookingStatus.PENDING,
-    )
+    query = _booking_query(db).filter(Booking.status == BookingStatus.PENDING)
+
+    if current_user.role == UserRole.CAREGIVER:
+        query = query.filter(
+            or_(Booking.caregiverId == None, Booking.caregiverId == current_user.id),
+            or_(Booking.lastPriceProposedBy == None, Booking.lastPriceProposedBy == UserRole.CLIENT),
+        )
+    else:
+        query = query.filter(Booking.caregiverId == None)
 
     if ignored_ids:
         query = query.filter(~Booking.id.in_(ignored_ids))
@@ -194,6 +236,14 @@ def accept_booking(
     if payload.price is not None and payload.price != booking.price:
         raise HTTPException(status_code=400, detail="Use counter offer to change the price")
 
+    if booking.caregiverId is None:
+        candidate = _copy_booking_for_caregiver(booking, current_user.id)
+        db.add(candidate)
+        _ignore_open_booking_for_caregiver(db, booking.id, current_user.id)
+        db.commit()
+        saved_candidate = _booking_query(db).filter(Booking.id == candidate.id).first()
+        return _serialize_booking(saved_candidate)
+
     ignored = db.query(IgnoredBooking).filter(
         IgnoredBooking.bookingId == id,
         IgnoredBooking.caregiverId == current_user.id,
@@ -201,10 +251,10 @@ def accept_booking(
     if ignored:
         db.delete(ignored)
 
-    booking.caregiverId = current_user.id
-    booking.status = BookingStatus.ACCEPTED
-    booking.lastPriceProposedBy = None
-    booking.priceProposedAt = None
+    _ensure_offer_group(booking)
+    booking.status = BookingStatus.PENDING
+    booking.lastPriceProposedBy = UserRole.CAREGIVER
+    booking.priceProposedAt = get_now()
 
     db.commit()
     saved_booking = _booking_query(db).filter(Booking.id == id).first()
@@ -231,6 +281,18 @@ def counter_offer_booking(
     if booking.caregiverId and booking.caregiverId != current_user.id:
         raise HTTPException(status_code=403, detail="Booking assigned to another caregiver")
 
+    if booking.caregiverId is None:
+        candidate = _copy_booking_for_caregiver(
+            booking,
+            current_user.id,
+            _require_positive_price(payload.price),
+        )
+        db.add(candidate)
+        _ignore_open_booking_for_caregiver(db, booking.id, current_user.id)
+        db.commit()
+        saved_candidate = _booking_query(db).filter(Booking.id == candidate.id).first()
+        return _serialize_booking(saved_candidate)
+
     ignored = db.query(IgnoredBooking).filter(
         IgnoredBooking.bookingId == id,
         IgnoredBooking.caregiverId == current_user.id,
@@ -238,7 +300,7 @@ def counter_offer_booking(
     if ignored:
         db.delete(ignored)
 
-    booking.caregiverId = current_user.id
+    _ensure_offer_group(booking)
     booking.status = BookingStatus.PENDING
     booking.price = _require_positive_price(payload.price)
     booking.lastPriceProposedBy = UserRole.CAREGIVER
@@ -266,19 +328,33 @@ def client_booking_decision(
     if booking.clientId != current_user.id:
         raise HTTPException(status_code=403, detail="Not allowed to update this booking")
 
-    if not booking.caregiverId:
+    if payload.action != 'publish' and not booking.caregiverId:
         raise HTTPException(status_code=400, detail="This booking does not have an assigned caregiver yet")
 
-    if booking.status not in {BookingStatus.PENDING, BookingStatus.ACCEPTED}:
+    if payload.action != 'publish' and booking.status not in {BookingStatus.PENDING, BookingStatus.ACCEPTED}:
         raise HTTPException(status_code=400, detail="This booking can no longer be updated")
 
     if payload.action == 'accept':
         booking.status = BookingStatus.ACCEPTED
         booking.lastPriceProposedBy = None
         booking.priceProposedAt = None
+        offer_group_id = _ensure_offer_group(booking)
+        db.query(Booking).filter(
+            Booking.offerGroupId == offer_group_id,
+            Booking.id != booking.id,
+            Booking.status == BookingStatus.PENDING,
+        ).update(
+            {
+                Booking.status: BookingStatus.CANCELED,
+                Booking.lastPriceProposedBy: None,
+                Booking.priceProposedAt: None,
+            },
+            synchronize_session=False,
+        )
     elif payload.action == 'counter':
         if booking.status != BookingStatus.PENDING:
             raise HTTPException(status_code=400, detail="Only pending negotiations can be countered")
+        _ensure_offer_group(booking)
         booking.status = BookingStatus.PENDING
         booking.price = _require_positive_price(payload.price)
         booking.lastPriceProposedBy = UserRole.CLIENT
@@ -287,6 +363,14 @@ def client_booking_decision(
         booking.status = BookingStatus.CANCELED
         booking.lastPriceProposedBy = None
         booking.priceProposedAt = None
+    elif payload.action == 'publish':
+        if booking.status not in {BookingStatus.PENDING, BookingStatus.CANCELED}:
+            raise HTTPException(status_code=400, detail="This booking cannot be published")
+        _ensure_offer_group(booking)
+        booking.caregiverId = None
+        booking.status = BookingStatus.PENDING
+        booking.lastPriceProposedBy = UserRole.CLIENT
+        booking.priceProposedAt = get_now()
 
     db.commit()
     saved_booking = _booking_query(db).filter(Booking.id == id).first()
@@ -316,8 +400,9 @@ def deny_booking(
 
         if booking.caregiverId == current_user.id and booking.status in {BookingStatus.ACCEPTED, BookingStatus.PENDING}:
             booking.status = BookingStatus.CANCELED
-            booking.lastPriceProposedBy = None
-            booking.priceProposedAt = None
+            booking.lastPriceProposedBy = UserRole.CAREGIVER
+            booking.priceProposedAt = get_now()
+            _ensure_offer_group(booking)
             db.commit()
             return {"message": "Booking canceled by caregiver"}
 

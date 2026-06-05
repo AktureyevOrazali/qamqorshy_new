@@ -36,6 +36,7 @@ class BookingUpdate(BaseModel):
 
 class BookingSchema(BookingBase):
     id: str
+    offerGroupId: Optional[str] = None
     clientId: str
     caregiverId: Optional[str] = None
     caregiverFullName: Optional[str] = None

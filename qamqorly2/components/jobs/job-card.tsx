@@ -72,9 +72,7 @@ export function JobCard({ booking, tx }: { booking: any; tx: any }) {
       }
 
       router.refresh()
-      if (!priceChanged) {
-        router.push('/quality')
-      }
+      router.push('/dashboard')
     } catch (error) {
       console.error(error)
     } finally {
@@ -210,7 +208,7 @@ export function JobCard({ booking, tx }: { booking: any; tx: any }) {
               : 'bg-[#8d6241] text-white shadow-[0_12px_24px_rgba(141,98,65,0.18)] hover:bg-[#724f35]'
           }`}
         >
-          {loading ? '...' : priceChanged ? 'Send Counter Offer' : tx.accept}
+          {loading ? '...' : priceChanged ? 'Send Counter Offer' : 'Respond to Offer'}
         </button>
       </div>
     </article>
